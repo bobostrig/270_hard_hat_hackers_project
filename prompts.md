@@ -1,0 +1,4 @@
+- **Who:** Ethan Thompson
+- **Asked:** Initialize a Git repository here, commit AGENTS.md, and publish it to GitHub as a public repository.
+- **Changed:** Initialized Git, committed AGENTS.md, and recorded this request. No spec.md exists, so no spec validation cases were available.
+- **Worked:** Pending GitHub publication.
