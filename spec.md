@@ -4,7 +4,7 @@
 
 ## Purpose
 
-This is travel app that helps people plan travel more effciencly. We want it to take your starting location and your desination and how long you will be gone. It will give you the best airport to fly out of that will be the cheapest option. It also help plan some activities you can do and some hotels nearby. 
+This travel-planning app helps travelers compare departure airports and plan a trip. Travelers enter a starting location, destination, travel dates or trip length, and budget. The app presents flight options for price comparison, along with nearby hotel and activity suggestions. The lowest displayed flight price is the cheapest flight option; hotel and activity suggestions are shown separately and are not included in that comparison.
 
 ## Users
 
@@ -38,11 +38,11 @@ This is travel app that helps people plan travel more effciencly. We want it to 
 
 ## Screens
 
-We want the screen to pop up with the start location and your ending destination. How long you will be there. I want it to look clean and neat. after that I want it to have a list of different options you have on the left side and a nice picture on the right side of your destination. 
+The main trip-planning screen lets travelers enter a departure location, destination, travel dates or trip length, and budget. After submission, it shows flight and departure-airport choices in a list on the left, with a destination image and trip overview on the right. Hotel and activity suggestions appear as clearly labeled options. The layout should be clean, readable, and usable on desktop and mobile screens.
 
 ## Platform and structure
 
-A web app (a single index.html file on GitHub Pages) 
+A responsive web app hosted on GitHub Pages and implemented in a single `index.html` file. The initial proposal covers the front-end trip-planning interface; current flight, hotel, and activity availability depends on external data sources and is not guaranteed by a static page alone. Display prices in US dollars, distances in miles, and label every displayed number with its unit or meaning.
 
 ## Out of scope-Sawyer
 
