@@ -45,12 +45,7 @@ We want the screen to pop up with the start location and your ending destination
 
 ## Platform and structure
 
-- **Platform:** responsive web application usable on phones, tablets, and desktop browsers.
-- **Frontend:** browser interface for the screens above.
-- **Backend:** authenticated application service that validates submissions and enforces user permissions.
-- **Data storage:** persistent records for projects, users, hazard reports, assignments, and status history; photo storage for optional attachments.
-- **Structure:** organize the application into presentation, application/service, and data-access layers. Keep authorization and report status rules in the service layer so they apply consistently across screens.
-- **Technology choices:** undecided; select frameworks and hosting after the team confirms course constraints and deployment requirements.
+A web app (a single index.html file on GitHub Pages) 
 
 ## Out of scope-Sawyer
 
@@ -60,12 +55,7 @@ We want the screen to pop up with the start location and your ending destination
 - Regulatory certification or legal compliance determinations.
 - Offline synchronization and native mobile applications for the initial proposal.
 
-## Open decisions-Sawyer
 
-- Confirm that construction hazard reporting is the intended product.
-- Decide whether authentication is required for the course prototype.
-- Set attachment limits, retention rules, and privacy expectations.
-- Select implementation technologies and hosting based on course requirements.
 
 ## Validations-Sawyer
 
