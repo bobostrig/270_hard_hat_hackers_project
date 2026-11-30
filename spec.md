@@ -21,7 +21,7 @@ This is travel app that helps people plan travel more effciencly. We want it to 
 - Budget
 -
 
-## Calculations and rules
+## Calculations and rules-Sawyer
 
 - Assign each report a unique identifier and initial status of **Open**.
 - Calculate report age as the elapsed time since submission.
@@ -29,7 +29,7 @@ This is travel app that helps people plan travel more effciencly. We want it to 
 - Track status changes and their timestamps for a basic activity history.
 - Do not calculate injury risk scores or claim regulatory compliance in this proposal.
 
-## Outputs
+## Outputs-Sawyer
 
 - A list of reports with status, category, location, submission date, assignee, and due date.
 - A report detail view showing description, attachments, activity history, and resolution notes.
@@ -49,7 +49,7 @@ We want the screen to pop up with the start location and your ending destination
 - **Structure:** organize the application into presentation, application/service, and data-access layers. Keep authorization and report status rules in the service layer so they apply consistently across screens.
 - **Technology choices:** undecided; select frameworks and hosting after the team confirms course constraints and deployment requirements.
 
-## Out of scope
+## Out of scope-Sawyer
 
 - Emergency dispatch or replacement of site emergency procedures.
 - Automated hazard detection from photos or video.
@@ -57,9 +57,12 @@ We want the screen to pop up with the start location and your ending destination
 - Regulatory certification or legal compliance determinations.
 - Offline synchronization and native mobile applications for the initial proposal.
 
-## Open decisions
+## Open decisions-Sawyer
 
 - Confirm that construction hazard reporting is the intended product.
 - Decide whether authentication is required for the course prototype.
 - Set attachment limits, retention rules, and privacy expectations.
 - Select implementation technologies and hosting based on course requirements.
+
+## Validations-Sawyer
+
