@@ -8,8 +8,10 @@ This is travel app that helps people plan travel more effciencly. We want it to 
 
 ## Users
 
-- Admins
-- Every day travlers
+- **Travelers:** Plan personal trips by entering their departure city, destination, dates, trip length, and budget. They review suggested airports, activities, and nearby hotels.
+- **Trip organizers:** Plan trips for families or groups, considering shared dates, budgets, and interests.
+- **Business travelers:** Plan work trips around travel dates, budget, and proximity to meetings or other destinations.
+- **Administrators:** Maintain the application and manage the travel information or user accounts it depends on. The exact admin responsibilities can be defined as the project’s scope becomes clearer.
 
 ## Inputs
 
