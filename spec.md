@@ -60,9 +60,4 @@ This is travel app that helps people plan travel more effciencly. We want it to 
 - Regulatory certification or legal compliance determinations.
 - Offline synchronization and native mobile applications for the initial proposal.
 
-## Open decisions
 
-- Confirm that construction hazard reporting is the intended product.
-- Decide whether authentication is required for the course prototype.
-- Set attachment limits, retention rules, and privacy expectations.
-- Select implementation technologies and hosting based on course requirements.
