@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Provide construction crews with a simple way to report jobsite safety hazards, assign follow-up, and track whether corrective actions are complete. The proposal assumes this project is a construction safety tool based on the repository name; revise this section if the team has chosen a different product.
+This is travel app that helps people plan travel more effciencly. We want it to take your starting location and your desination and how long you will be gone. It will give you the best airport to fly out of that will be the cheapest option. It also help plan some activities you can do and some hotels nearby. 
 
 ## Users
 
