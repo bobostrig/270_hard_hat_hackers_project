@@ -15,11 +15,14 @@ This travel-planning app helps travelers compare departure airports and plan a t
 
 ## Inputs
 
-- Departure City
-- Arriving City
-- Dates
-- Budget
--
+- **Departure city or airport (required)**
+- **Destination city (required)**
+- **Departure and return dates (required)**
+- **Number of travelers (required; default: 1)**
+- **Total trip budget (optional)**
+- **Activity interests (optional)**
+- **Hotel preferences (optional)**
+- **Departure airport flexibility (optional):** how far the traveler is willing to travel to consider another airport.
 
 ## Calculations and rules-Sawyer
 
