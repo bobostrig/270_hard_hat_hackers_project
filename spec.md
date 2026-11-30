@@ -58,4 +58,4 @@ A responsive web app hosted on GitHub Pages and implemented in a single `index.h
 
 
 ## Validations-Sawyer
-
+- We will check it against active flights and see if they really are the best 
