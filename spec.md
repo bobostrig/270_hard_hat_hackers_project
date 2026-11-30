@@ -8,18 +8,16 @@ This is travel app that helps people plan travel more effciencly. We want it to 
 
 ## Users
 
-- **Field workers:** report hazards and review their own submissions.
-- **Site supervisors:** review reports, assign corrective actions, and update status.
-- **Project administrators:** manage project members and review safety activity.
+- Admins
+- Every day travlers
 
 ## Inputs
 
-- Project or jobsite name.
-- Hazard category and written description.
-- Location within the site.
-- Optional photo attachment.
-- Reporter identity and report date/time, supplied by the signed-in session and system.
-- Assigned owner, priority, due date, and resolution notes, supplied during follow-up.
+- Departure City
+- Arriving City
+- Dates
+- Budget
+-
 
 ## Calculations and rules
 
