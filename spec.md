@@ -19,7 +19,7 @@ This is travel app that helps people plan travel more effciencly. We want it to 
 - Budget
 -
 
-## Calculations and rules
+## Calculations and rules-Sawyer
 
 - Assign each report a unique identifier and initial status of **Open**.
 - Calculate report age as the elapsed time since submission.
@@ -27,7 +27,7 @@ This is travel app that helps people plan travel more effciencly. We want it to 
 - Track status changes and their timestamps for a basic activity history.
 - Do not calculate injury risk scores or claim regulatory compliance in this proposal.
 
-## Outputs
+## Outputs-Sawyer
 
 - A list of reports with status, category, location, submission date, assignee, and due date.
 - A report detail view showing description, attachments, activity history, and resolution notes.
@@ -43,12 +43,11 @@ This is travel app that helps people plan travel more effciencly. We want it to 
 5. **Report detail:** review a report and, for authorized users, assign it or update its status.
 6. **Project settings:** manage project members and basic project information (administrator access).
 
-## Platform and structure
+## Platform and structure-Ethan
 
 - **Platform:** responsive web application usable on phones, tablets, and desktop browsers.
 - **Frontend:** browser interface for the screens above.
 - **Backend:** authenticated application service that validates submissions and enforces user permissions.
-- **Data storage:** persistent records for projects, users, hazard reports, assignments, and status history; photo storage for optional attachments.
 - **Structure:** organize the application into presentation, application/service, and data-access layers. Keep authorization and report status rules in the service layer so they apply consistently across screens.
 - **Technology choices:** undecided; select frameworks and hosting after the team confirms course constraints and deployment requirements.
 
