@@ -8,9 +8,8 @@ Provide construction crews with a simple way to report jobsite safety hazards, a
 
 ## Users
 
-- **Field workers:** report hazards and review their own submissions.
-- **Site supervisors:** review reports, assign corrective actions, and update status.
-- **Project administrators:** manage project members and review safety activity.
+- Admins
+- Every day travlers
 
 ## Inputs
 
