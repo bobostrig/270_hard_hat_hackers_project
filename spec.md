@@ -49,17 +49,11 @@ A responsive web app hosted on GitHub Pages and implemented in a single `index.h
 
 ## Out of scope-Sawyer
 
-- Emergency dispatch or replacement of site emergency procedures.
-- Automated hazard detection from photos or video.
-- Payroll, timekeeping, inventory, or contractor billing.
-- Regulatory certification or legal compliance determinations.
-- Offline synchronization and native mobile applications for the initial proposal.
 
 
 
 ## Validations
-- We will check it against active flights and see if they really are the best 
-For each check, record the inputs, expected behavior, observed behavior, and pass or fail result. Capture screenshots or output when they help show the result.
+
 
 - **Valid trip:** Enter a departure city, destination, valid departure and return dates, and traveler count. Confirm the submitted search and results reflect those values.
 - **Invalid trip inputs:** Try missing required locations or dates, a return date before departure, and malformed values. Confirm the app prevents an invalid search and explains what needs correction.
