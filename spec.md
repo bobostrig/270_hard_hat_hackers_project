@@ -1,63 +1,55 @@
-# Hard Hat Hackers: Safety Hazard Tracking Proposal
+# Hard Hat Hackers: Travel Planning Proposal
 
-**Status:** Proposal; confirm the product direction with the project team.
+**Status:** Proposal for a front-end travel-planning app.
 
 ## Purpose
 
-This travel-planning app helps travelers compare departure airports and plan a trip. Travelers enter a starting location, destination, travel dates or trip length, and budget. The app presents flight options for price comparison, along with nearby hotel and activity suggestions. The lowest displayed flight price is the cheapest flight option; hotel and activity suggestions are shown separately and are not included in that comparison.
+Help travelers compare flights and plan estimated trip costs. Travelers enter a departure city or airport, a destination city, departure and return dates, and traveler count. The app shows nearby airport choices, flight options, driving and fuel estimates, and optional hotel and activity suggestions. “Cheapest flight” means the lowest fare among the options shown; hotel, activity, and driving costs are separate from flight comparisons.
 
 ## Users
 
-- **Travelers:** Plan personal trips by entering their departure city, destination, dates, trip length, and budget. They review suggested airports, activities, and nearby hotels.
-- **Trip organizers:** Plan trips for families or groups, considering shared dates, budgets, and interests.
-- **Business travelers:** Plan work trips around travel dates, budget, and proximity to meetings or other destinations.
-- **Administrators:** Maintain the application and manage the travel information or user accounts it depends on. The exact admin responsibilities can be defined as the project’s scope becomes clearer.
+- **Travelers:** Plan personal trips and compare flight and trip-cost estimates.
+- **Trip organizers:** Review estimates for multiple travelers and shared trip costs.
+- **Business travelers:** Compare trip options for work travel.
 
 ## Inputs
 
-- **Departure city or airport (required)**
-- **Destination city (required)**
-- **Departure and return dates (required)**
-- **Number of travelers (required; default: 1)**
-- **Total trip budget (optional)**
-- **Activity interests (optional)**
-- **Hotel preferences (optional)**
-- **Departure airport flexibility (optional):** how far the traveler is willing to travel to consider another airport.
+- **Departure city or airport (required).**
+- **Destination city (required).** This is also the visiting city for driving estimates.
+- **Departure and return dates (required).** The return date must be after the departure date; trip length is derived from these dates.
+- **Number of travelers (defaults to 1 traveler):** a positive whole-number count.
+- **Total trip budget (optional):** the budget for the whole group, in US dollars.
+- **Activity interests (optional).**
+- **Hotel preferences (optional).**
+- **Departure-airport flexibility (optional):** the maximum driving distance, in miles, from the departure city for considering alternate departure airports.
 
 ## Calculations and rules
 
-- **Validate trip details:** Require a departure city, destination, departure and return dates, and traveler count. The return date must be after the departure date.
-- **Select airports:** Identify the two closest airports to the departure city and the two closest airports to the destination city. Apply the traveler's departure-airport flexibility when considering alternate departure airports.
-- **Compare flights:** Compare fares for each displayed departure and arrival airport combination. Identify the lowest available fare as the cheapest displayed flight; do not include hotel, activity, or driving costs in this comparison.
-- **Estimate driving fuel:** Estimate driving distance for each of the four trip legs. Calculate fuel cost as distance divided by the assumed average vehicle fuel efficiency, multiplied by the current US national average gas price. Add the four legs for the total estimated fuel cost. Show the assumptions used.
-- **Estimate trip costs:** Calculate individual and group estimates from available flight, fuel, hotel, and activity prices. Identify which cost components are included.
-- **Compare against budget:** When a total trip budget is entered, compare it with the estimated trip cost and show the difference as under or over budget.
-- **Handle unavailable estimates:** If current prices or required route data are unavailable, label the affected estimate as unavailable instead of presenting it as a confirmed cost.
-
+- **Validate trip details:** Require departure and destination locations and valid departure and return dates. Use the default traveler count when none is entered; reject counts that are not positive whole numbers.
+- **Select airports:** Show the two closest airports to the departure city and the two closest to the destination, ordered by estimated driving distance. When departure-airport flexibility is entered, also consider departure airports within that driving-distance limit.
+- **Compare flights:** For each displayed departure and arrival airport combination, show the lowest available fare for the entered travel dates. Identify the lowest fare among displayed options as the cheapest displayed flight. Do not include hotel, activity, or driving costs in this comparison.
+- **Estimate driving and fuel:** Estimate driving distance for each trip leg: departure city to departure airport; arrival airport to destination; destination to the return departure airport; and arrival airport to the departure city. Calculate fuel cost as miles divided by the disclosed vehicle fuel-efficiency assumption in miles per gallon, multiplied by the disclosed US gas price in dollars per gallon. Show the assumptions and their source or date when available. If required route data or assumptions are unavailable, label the affected estimate unavailable.
+- **Estimate trip costs:** Show per-traveler and group estimates with included components identified. Use each price's stated basis: multiply per-traveler costs by traveler count and count trip-level shared costs once. Do not invent hotel occupancy or other pricing assumptions. Mark missing components unavailable and identify totals as incomplete when any expected component is unavailable.
+- **Compare against budget:** Compare a complete group estimate with the optional group budget and show the amount under or over budget. If the estimate is incomplete, show the available subtotal and explain that the budget comparison is incomplete.
+- **Handle unavailable data:** Do not present unavailable prices, routes, or estimates as confirmed costs. Explain when results or estimates cannot be provided.
 
 ## Outputs
 
-- **Nearby airports:** Show the two closest airports to the departure city and the two closest to the destination city, with estimated driving time and distance.
-- **Flight options:** Show the cheapest available flight for each departure and arrival airport combination, with fare and travel dates.
-- **Driving and fuel estimates:** Show estimated fuel cost for each leg:
-  - Departure city to the departure airport.
-  - Arrival airport to the visiting city.
-  - Visiting city to the airport for the return flight.
-  - Original airport to the departure city after returning home.
-
-  Show the combined fuel estimate for all four legs. The estimate depends on driving distance, vehicle fuel efficiency, and gas price.
-- **Hotel suggestions (optional):** Show available hotels near the destination, with location and price information.
-- **Activity suggestions (optional):** Show activities near the destination, with location and estimated cost where available.
-- **Estimated trip cost:** Show individual and group estimates, identifying included costs such as flights, fuel, hotels, and activities.
-- **Budget comparison:** If the traveler enters a total trip budget, show the estimated trip cost and how much it is under or over budget.
+- **Nearby airports:** The two closest airports for the departure city and destination, with estimated driving distance and time. Include additional departure airports within the entered flexibility limit.
+- **Flight options:** The lowest available fare for each displayed departure and arrival airport combination, with travel dates, fare, and pricing basis.
+- **Driving and fuel estimates:** Estimated distance and fuel cost for each trip leg, plus the total for all legs. Show vehicle-efficiency and gas-price assumptions.
+- **Hotel suggestions (optional):** Available hotels near the destination, with location, price, and pricing basis where available.
+- **Activity suggestions (optional):** Activities near the destination, with location and estimated cost and pricing basis where available.
+- **Estimated trip cost:** Per-traveler and group estimates identifying included flight, fuel, hotel, and activity costs, and clearly marking incomplete estimates.
+- **Budget comparison:** For a complete group estimate, show the amount under or over the entered group budget. For an incomplete estimate, show an available subtotal and explain that comparison is incomplete.
 
 ## Screens
 
-The main trip-planning screen lets travelers enter a departure location, destination, travel dates or trip length, and budget. After submission, it shows flight and departure-airport choices in a list on the left, with a destination image and trip overview on the right. Hotel and activity suggestions appear as clearly labeled options. The layout should be clean, readable, and usable on desktop and mobile screens.
+The responsive trip-planning screen lets travelers enter their departure city or airport, destination, departure and return dates, traveler count, and optional budget and preferences. After submission, show airport and flight choices, driving and fuel estimates, a trip-cost overview, and a destination image. Present hotel and activity suggestions as separate, clearly labeled options. Keep labels, results, and feedback readable and usable on desktop and mobile screens.
 
 ## Platform and structure
 
-A responsive web app hosted on GitHub Pages and implemented in a single `index.html` file. The initial proposal covers the front-end trip-planning interface; current flight, hotel, and activity availability depends on external data sources and is not guaranteed by a static page alone. Display prices in US dollars, distances in miles, and label every displayed number with its unit or meaning.
+The app is a responsive web page hosted on GitHub Pages and implemented in a single `index.html` file. This proposal covers the front-end interface; live flight, hotel, activity, gas-price, and route data depend on external sources and are not guaranteed by a static page alone. Display prices in US dollars, distances in miles, driving time in minutes or hours, fuel efficiency in miles per gallon, and label every displayed number with its unit or meaning.
 
 ## Out of scope
 
@@ -67,17 +59,17 @@ A responsive web app hosted on GitHub Pages and implemented in a single `index.h
 - User accounts, group collaboration, and administrator or travel-data management workflows.
 - Safety hazard reporting, report status tracking, and related compliance functions.
 
+## Validation plan
 
-## Validations
+For each check, record the inputs, expected behavior, observed behavior, and pass or fail result. Capture screenshots or output when they help show the result.
 
-
-- **Valid trip:** Enter a departure city, destination, valid departure and return dates, and traveler count. Confirm the submitted search and results reflect those values.
-- **Invalid trip inputs:** Try missing required locations or dates, a return date before departure, and malformed values. Confirm the app prevents an invalid search and explains what needs correction.
-- **Flight price comparison:** Provide multiple flight options and confirm the lowest displayed flight price is identified as cheapest. Try equal prices, missing prices, and malformed prices; confirm ties are handled consistently and unusable prices are not presented as valid comparisons. Hotel and activity costs must not affect the flight comparison.
-- **Budget and preferences:** Try an omitted budget, a budget below all displayed fares, and a budget that includes some fares. Confirm the interface handles each case clearly. Repeat with optional activity interests, hotel preferences, and departure-airport flexibility empty and populated; confirm they do not prevent a valid search.
-- **Price, distance, and number labels:** Inspect results and trip summaries. Confirm prices are labeled in US dollars, distances in miles, and every displayed number has its unit or meaning, including traveler counts and dates.
-- **Responsive layout:** Check the form and results at desktop and mobile screen sizes. Confirm fields, options, labels, and feedback remain readable and usable.
-- **Unavailable or hostile results:** Simulate no results, unavailable external data, and malformed result fields. Confirm the app gives understandable feedback and does not show broken or misleading options.
-- **Cheapest-flight evidence:** Use controlled sample results to verify the cheapest option among the flights displayed. Because this static front-end does not guarantee live availability, these checks cannot establish that a displayed fare is the cheapest in the market.
-
-The travel-planning requirements above are the basis for these checks. The Sawyer sections describing safety reports conflict with the travel-planning purpose and should be resolved before safety-report behavior is included in validation.
+- **Valid trip:** Enter departure and destination locations, valid travel dates, and a traveler count. Confirm the search and results reflect those values; confirm the default is 1 traveler when the count is omitted.
+- **Invalid trip inputs:** Try missing locations or dates, a return date on or before departure, malformed dates, and zero, negative, fractional, or malformed traveler counts. Confirm invalid searches are prevented with clear feedback.
+- **Airport selection:** Check the two closest airports for both locations and enter departure-airport flexibility. Confirm eligible alternate departure airports respect the entered mileage limit and displayed choices include distance and time units.
+- **Flight comparison:** Supply multiple airport-pair fares and verify the lowest displayed fare is identified. Try ties, missing prices, and malformed prices; confirm ties are handled consistently and unusable fares are not presented as valid comparisons. Confirm trip add-on costs do not affect flight comparison.
+- **Fuel estimates:** Use known route distances, vehicle-efficiency assumptions, and gas prices to verify each leg and the combined estimate. Try missing route data or assumptions and confirm affected estimates are labeled unavailable.
+- **Trip cost and budget:** Check per-traveler costs, group multiplication, and trip-level costs counted once. Try a complete estimate under and over budget, plus missing components; confirm complete estimates show the correct comparison and incomplete estimates show a subtotal without a definitive under/over result.
+- **Optional preferences and suggestions:** Test blank and populated activity interests, hotel preferences, and airport flexibility. Confirm optional values do not block a valid search and suggestions remain separate from flight comparison.
+- **Labels and layout:** Confirm prices use US dollars, distances use miles, fuel efficiency uses miles per gallon, and every displayed number has its unit or meaning. Check desktop and mobile layouts for readable, usable inputs, results, labels, and feedback.
+- **Unavailable or malformed results:** Simulate no results, unavailable external data, and malformed result fields. Confirm the app gives understandable feedback and does not show broken or misleading options.
+- **Cheapest-flight claim:** Use controlled sample results to verify the cheapest option among displayed flights. This check cannot establish that the fare is cheapest in the live market.

@@ -18,3 +18,10 @@
 
 **Summary of response:** Filled the Out of scope section with planning/transaction boundaries, limits on live travel data, excluded account and collaboration features, and the exclusion of safety-report workflows. Reviewed the change for consistency; the app scenarios in the spec cannot be executed because this repository contains no app implementation.
 **Files changed:** spec.md; prompt-logs/maxwhit.md
+
+## 2026-12-02 14:00 (local time)
+**Prompt:**
+> Please implement the plan.
+
+**Summary of response:** Reworked spec.md to consistently define the travel-planning proposal, inputs, airport and trip-cost rules, outputs, out-of-scope items, and validation cases. Checked the document for whitespace errors and removed stale safety-report references except for the explicit out-of-scope exclusion.
+**Files changed:** spec.md; prompt-logs/maxwhit.md
