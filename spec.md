@@ -24,13 +24,16 @@ This travel-planning app helps travelers compare departure airports and plan a t
 - **Hotel preferences (optional)**
 - **Departure airport flexibility (optional):** how far the traveler is willing to travel to consider another airport.
 
-## Calculations and rules-Sawyer
+## Calculations and rules
 
-- Assign each report a unique identifier and initial status of **Open**.
-- Calculate report age as the elapsed time since submission.
-- Mark a report **Overdue** when its due date has passed and it is not resolved.
-- Track status changes and their timestamps for a basic activity history.
-- Do not calculate injury risk scores or claim regulatory compliance in this proposal.
+- **Validate trip details:** Require a departure city, destination, departure and return dates, and traveler count. The return date must be after the departure date.
+- **Select airports:** Identify the two closest airports to the departure city and the two closest airports to the destination city. Apply the traveler's departure-airport flexibility when considering alternate departure airports.
+- **Compare flights:** Compare fares for each displayed departure and arrival airport combination. Identify the lowest available fare as the cheapest displayed flight; do not include hotel, activity, or driving costs in this comparison.
+- **Estimate driving fuel:** Estimate driving distance for each of the four trip legs. Calculate fuel cost as distance divided by the assumed average vehicle fuel efficiency, multiplied by the current US national average gas price. Add the four legs for the total estimated fuel cost. Show the assumptions used.
+- **Estimate trip costs:** Calculate individual and group estimates from available flight, fuel, hotel, and activity prices. Identify which cost components are included.
+- **Compare against budget:** When a total trip budget is entered, compare it with the estimated trip cost and show the difference as under or over budget.
+- **Handle unavailable estimates:** If current prices or required route data are unavailable, label the affected estimate as unavailable instead of presenting it as a confirmed cost.
+
 
 ## Outputs
 
