@@ -47,7 +47,7 @@ The main trip-planning screen lets travelers enter a departure location, destina
 
 A responsive web app hosted on GitHub Pages and implemented in a single `index.html` file. The initial proposal covers the front-end trip-planning interface; current flight, hotel, and activity availability depends on external data sources and is not guaranteed by a static page alone. Display prices in US dollars, distances in miles, and label every displayed number with its unit or meaning.
 
-## Out of scope-Sawyer
+## Out of scope
 
 
 
