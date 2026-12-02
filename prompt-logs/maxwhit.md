@@ -25,3 +25,10 @@
 
 **Summary of response:** Reworked spec.md to consistently define the travel-planning proposal, inputs, airport and trip-cost rules, outputs, out-of-scope items, and validation cases. Checked the document for whitespace errors and removed stale safety-report references except for the explicit out-of-scope exclusion.
 **Files changed:** spec.md; prompt-logs/maxwhit.md
+
+## 2026-12-02 14:11 (local time)
+**Prompt:**
+> Please implement the plan.
+
+**Summary of response:** Added the five-stage build plan to spec.md, including worldwide commercial airport search, provider feasibility checks, legitimate attributed flight and hotel pricing, safe static-page access, labeled sample fallback, and per-stage traveler walkthroughs and validation. Clarified that Google is not treated as a general-purpose price feed.
+**Files changed:** spec.md; prompt-logs/maxwhit.md
