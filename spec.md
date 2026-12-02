@@ -32,12 +32,21 @@ This travel-planning app helps travelers compare departure airports and plan a t
 - Track status changes and their timestamps for a basic activity history.
 - Do not calculate injury risk scores or claim regulatory compliance in this proposal.
 
-## Outputs-Sawyer
+## Outputs
 
-- A list of reports with status, category, location, submission date, assignee, and due date.
-- A report detail view showing description, attachments, activity history, and resolution notes.
-- A summary of open, overdue, and resolved reports, with counts labeled as reports.
-- Confirmation when a report is submitted or updated.
+- **Nearby airports:** Show the two closest airports to the departure city and the two closest to the destination city, with estimated driving time and distance.
+- **Flight options:** Show the cheapest available flight for each departure and arrival airport combination, with fare and travel dates.
+- **Driving and fuel estimates:** Show estimated fuel cost for each leg:
+  - Departure city to the departure airport.
+  - Arrival airport to the visiting city.
+  - Visiting city to the airport for the return flight.
+  - Original airport to the departure city after returning home.
+
+  Show the combined fuel estimate for all four legs. The estimate depends on driving distance, vehicle fuel efficiency, and gas price.
+- **Hotel suggestions (optional):** Show available hotels near the destination, with location and price information.
+- **Activity suggestions (optional):** Show activities near the destination, with location and estimated cost where available.
+- **Estimated trip cost:** Show individual and group estimates, identifying included costs such as flights, fuel, hotels, and activities.
+- **Budget comparison:** If the traveler enters a total trip budget, show the estimated trip cost and how much it is under or over budget.
 
 ## Screens
 
