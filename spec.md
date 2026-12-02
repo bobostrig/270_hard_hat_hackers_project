@@ -56,15 +56,21 @@ The main trip-planning screen lets travelers enter a departure location, destina
 
 A responsive web app hosted on GitHub Pages and implemented in a single `index.html` file. The initial proposal covers the front-end trip-planning interface; current flight, hotel, and activity availability depends on external data sources and is not guaranteed by a static page alone. Display prices in US dollars, distances in miles, and label every displayed number with its unit or meaning.
 
-## Out of scope-Sawyer
-
-- Emergency dispatch or replacement of site emergency procedures.
-- Automated hazard detection from photos or video.
-- Payroll, timekeeping, inventory, or contractor billing.
-- Regulatory certification or legal compliance determinations.
-- Offline synchronization and native mobile applications for the initial proposal.
+## Out of scope
 
 
 
-## Validations-Sawyer
-- We will check it against active flights and see if they really are the best 
+
+## Validations
+
+
+- **Valid trip:** Enter a departure city, destination, valid departure and return dates, and traveler count. Confirm the submitted search and results reflect those values.
+- **Invalid trip inputs:** Try missing required locations or dates, a return date before departure, and malformed values. Confirm the app prevents an invalid search and explains what needs correction.
+- **Flight price comparison:** Provide multiple flight options and confirm the lowest displayed flight price is identified as cheapest. Try equal prices, missing prices, and malformed prices; confirm ties are handled consistently and unusable prices are not presented as valid comparisons. Hotel and activity costs must not affect the flight comparison.
+- **Budget and preferences:** Try an omitted budget, a budget below all displayed fares, and a budget that includes some fares. Confirm the interface handles each case clearly. Repeat with optional activity interests, hotel preferences, and departure-airport flexibility empty and populated; confirm they do not prevent a valid search.
+- **Price, distance, and number labels:** Inspect results and trip summaries. Confirm prices are labeled in US dollars, distances in miles, and every displayed number has its unit or meaning, including traveler counts and dates.
+- **Responsive layout:** Check the form and results at desktop and mobile screen sizes. Confirm fields, options, labels, and feedback remain readable and usable.
+- **Unavailable or hostile results:** Simulate no results, unavailable external data, and malformed result fields. Confirm the app gives understandable feedback and does not show broken or misleading options.
+- **Cheapest-flight evidence:** Use controlled sample results to verify the cheapest option among the flights displayed. Because this static front-end does not guarantee live availability, these checks cannot establish that a displayed fare is the cheapest in the market.
+
+The travel-planning requirements above are the basis for these checks. The Sawyer sections describing safety reports conflict with the travel-planning purpose and should be resolved before safety-report behavior is included in validation.
