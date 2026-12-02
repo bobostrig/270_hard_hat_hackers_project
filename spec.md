@@ -58,7 +58,11 @@ A responsive web app hosted on GitHub Pages and implemented in a single `index.h
 
 ## Out of scope
 
-
+- Booking or purchasing flights, hotels, or activities; handling reservations, payments, or cancellations.
+- Guaranteeing live availability or fares, or claiming a displayed flight is the cheapest available in the market.
+- Full itinerary management or real-time travel services such as navigation, traffic, and disruption alerts.
+- User accounts, group collaboration, and administrator or travel-data management workflows.
+- Safety hazard reporting, report status tracking, and related compliance functions.
 
 
 ## Validations
