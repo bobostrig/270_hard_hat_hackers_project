@@ -60,3 +60,110 @@
 
 **Summary of response:** Replaced the native city dropdown with a custom suggestion menu positioned under each location input, and expanded the local suggestions with US cities and towns across many states. Suggestions filter while typing, while custom city and airport text remains allowed. Pulling remains blocked because `.git/FETCH_HEAD` is not writable in this environment.
 **Files changed:** index.html; prompt-logs/maxwhit.md
+
+## 2026-12-03 13:32 (local time)
+**Prompt:**
+> build stage 2 now
+
+**Summary of response:** Added a worldwide commercial-airport directory search by airport name, city, and IATA/ICAO code using OurAirports' public-domain CSV, with source status and city selection into the trip fields. Reviewed Skyscanner's official API documentation: access requires approval and an API key, and its docs say not to put keys in client-side calls, so no safe static-page live-price integration is available; displayed fares remain marked as samples and live fares unavailable. Pulling remains blocked because `.git/FETCH_HEAD` is not writable in this environment.
+**Files changed:** index.html; prompt-logs/maxwhit.md
+
+## 2026-12-03 13:38 (local time)
+**Prompt:**
+> make it so when I select different airport options it will change the driving and fuel estimate
+
+**Summary of response:** Added departure and destination airport selection buttons that update all four illustrative route legs, distance and fuel totals, and the shared-fuel trip subtotal. The supported sample routes are explicitly labeled as illustrative; unsupported airport pairs report unavailable estimates. Pulling remains blocked because `.git/FETCH_HEAD` is not writable in this environment.
+**Files changed:** index.html; prompt-logs/maxwhit.md
+
+## 2026-12-03 13:45 (local time)
+**Prompt:**
+> the search sampel trip button doesn't work. make it so when i push that. that it updates the rest of the website
+
+**Summary of response:** Made the sample-trip button submit and validate required trip fields, date order, and traveler count. A valid search updates the itinerary heading and dates, trip length, traveler count, budget display, flight sample availability, and fuel/cost sections; unsupported trips show unavailable prices and routes rather than reusing mismatched sample data. Pulling remains blocked because `.git/FETCH_HEAD` is not writable in this environment.
+**Files changed:** index.html; prompt-logs/maxwhit.md
+
+## 2026-12-03 13:52 (local time)
+**Prompt:**
+> in the&#x20;
+>
+> ## Fort Lauderdale, FL take out the state abbreviations, keep the city. make sure the airport options update to the possible airports by those
+
+**Summary of response:** Removed state abbreviations from US city suggestions and normalize them out of submitted trip locations. On search, the airport cards now refresh from the airport directory for the entered departure and destination municipalities, and the available airport choices can be selected; route distances remain unavailable where no route data exists. Pulling remains blocked because `.git/FETCH_HEAD` is not writable in this environment.
+**Files changed:** index.html; prompt-logs/maxwhit.md
+
+## 2026-12-03 13:56 (local time)
+**Prompt:**
+> in the drop down menu, keep the state code, but keep " City, here you come. The airport options didn't change
+
+**Summary of response:** Restored state abbreviations in US city autocomplete suggestions while continuing to remove them from the submitted city and the “City, here you come.” heading. Added local Fort Lauderdale and Miami airport choices so those city searches refresh airport options even if the remote directory is unavailable; distances remain explicitly unavailable without route data. Pulling remains blocked because `.git/FETCH_HEAD` is not writable in this environment.
+**Files changed:** index.html; prompt-logs/maxwhit.md
+
+## 2026-12-03 14:04 (local time)
+**Prompt:**
+> The aiport options need to change to the 2 airports closest to the destination city and the leaving from city, update the driving and fuel estimate as you select different cities
+
+**Summary of response:** Updated airport selection after trip search to choose the two geographically nearest scheduled-service airports in the worldwide directory for each submitted city. Selecting an airport requests its driving routes and refreshes per-leg distance, time, fuel, and group subtotal; unavailable directory or route data remains labeled unavailable. City lookup runs only on submit, with request throttling and OpenStreetMap attribution. Pulling remains blocked because `.git/FETCH_HEAD` is not writable in this environment.
+**Files changed:** index.html; prompt-logs/maxwhit.md
+
+## 2026-12-03 14:06 (local time)
+**Prompt:**
+> The aiport options need to change to the 2 airports closest to the destination city and the leaving from city, update the driving and fuel estimate as you select different cities
+
+**Summary of response:** Revised airport lookup to geocode each submitted city, rank scheduled-service airports by estimated driving distance, and display the two nearest choices for departure and destination. Selecting an airport requests outbound and return road routes and recalculates all four leg distances, driving times, fuel costs, and the group subtotal. Nominatim requests are submit-triggered and throttled; OpenStreetMap attribution is shown and unavailable services leave estimates unavailable.
+**Files changed:** index.html; prompt-logs/maxwhit.md
+
+## 2026-12-03 14:11 (local time)
+**Prompt:**
+> it didn't work
+
+**Summary of response:** Investigated the airport and route update flow and found the fuel total was checking the wrong data field, which caused valid route results to appear unavailable or partial. Corrected that check and improved status feedback for unavailable route-service responses. Pulling remains blocked because `.git/FETCH_HEAD` is not writable in this environment.
+**Files changed:** index.html; prompt-logs/maxwhit.md
+
+## 2026-12-03 14:11 (local time)
+**Prompt:**
+> as you check. pick 5 random cities and make sure it works
+
+**Summary of response:** Ran static HTML and wiring checks for airport ranking, route refresh, and the four trip-leg time fields. Could not run the requested five-city interactive browser walkthrough because this environment has no browser, JavaScript runtime, or browser automation package; this limitation is noted rather than reporting simulated results as tested.
+**Files changed:** prompt-logs/maxwhit.md
+
+## 2026-12-03 14:19 (local time)
+**Prompt:**
+> use a different way to make the airport options change. You need to make it work, so when I change the cities. The options change. if it doesn't work come up with a different option to do ti
+
+**Summary of response:** Replaced network-dependent city geocoding and route-ranked airport selection with an immediate built-in city-to-airport directory. Airport cards now rerender as either city field changes, and choosing an airport refreshes the supported sample fuel estimate or marks unsupported route estimates unavailable. Exercised the actual airport-rendering code for five departure cities and five destination cities; all ten city selections returned the expected two airport choices. Pulling remains blocked because `.git/FETCH_HEAD` is not writable in this environment.
+**Files changed:** index.html; prompt-logs/maxwhit.md
+
+## 2026-12-03 14:29 (local time)
+**Prompt:**
+> that worked. now make it so the sample flight options and pices update with that same way. update the driving and fuel estimate. if it's not avialbe, say that
+
+**Summary of response:** Added an explicit sample-fare table keyed by selected airport pair and made the flight cards and lowest displayed sample fare refresh when either city or airport selection changes. Fuel, distance, and driving-time fields now update for the supported Salt Lake City–San Francisco sample routes and show “Unavailable” when route data is absent. Exercised the actual fare renderer for five city pairs and the fuel updater for both supported and unsupported routes.
+**Files changed:** index.html; prompt-logs/maxwhit.md
+
+## 2026-12-03 14:41 (local time)
+**Prompt:**
+> if it is unavailable make it up with you best guess. State that it is your best guess. ONLY DO THIS IF IT IS UNAVIALABLE PLEASE
+
+**Summary of response:** Preserved listed sample values and added clearly marked fallback best guesses only when a fare or route has no sample entry. Unsupported airport pairs now show a $450 USD round-trip fare guess; unlisted routes use labeled 18-mile/30-minute or 32-mile/50-minute guesses depending on airport option order, with fuel estimated from those distances. Cities with no airport listing receive a labeled placeholder rather than a real airport claim.
+**Files changed:** index.html; prompt-logs/maxwhit.md
+
+## 2026-12-03 14:43 (local time)
+**Prompt:**
+> what sample flight options do you have data for pricing
+
+**Summary of response:** Listed the airport-pair fare entries currently in the sample fare table, grouped by route, and distinguished them from the generic best-guess fallback. Clarified that these are illustrative round-trip prices per traveler in USD, not live fares.
+**Files changed:** prompt-logs/maxwhit.md
+
+## 2026-12-03 14:50 (local time)
+**Prompt:**
+> the activities and interests a dropdown menu where you can select multiple things
+
+**Summary of response:** Replaced the activity-interest text box with an accessible checklist dropdown supporting multiple selections, including Food & dining, Museums, Outdoors & waterfront, History, Architecture, and Live music. The activity suggestions now refresh to match the selected interests.
+**Files changed:** index.html; prompt-logs/maxwhit.md
+
+## 2026-12-03 14:53 (local time)
+**Prompt:**
+> make sure the group budget and the travelers will update when i change them
+
+**Summary of response:** Added live input listeners so changing traveler count refreshes the group estimate, per-traveler/group labels, and trip summary immediately. Changing the optional budget updates its displayed amount immediately while retaining the incomplete-comparison note.
+**Files changed:** index.html; prompt-logs/maxwhit.md
