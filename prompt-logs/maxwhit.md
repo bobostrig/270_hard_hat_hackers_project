@@ -32,3 +32,31 @@
 
 **Summary of response:** Added the five-stage build plan to spec.md, including worldwide commercial airport search, provider feasibility checks, legitimate attributed flight and hotel pricing, safe static-page access, labeled sample fallback, and per-stage traveler walkthroughs and validation. Clarified that Google is not treated as a general-purpose price feed.
 **Files changed:** spec.md; prompt-logs/maxwhit.md
+
+## 2026-12-03 00:00 (local time)
+**Prompt:**
+> Build stage 1 from the Build stages section of spec.md: a mockup of the app as a single file named index.html. Use plain HTML, CSS, and JavaScript with no build tools. You may load libraries from a CDN. Show every input, output, and plot from the spec, filled with realistic placeholder values. Don't write any calculations yet.
+
+**Summary of response:** Created a responsive single-file trip-planning mockup with trip inputs and sample outputs for airports, flights, driving/fuel, trip costs, budget, hotel and activity suggestions, and destination imagery. Values are labeled as illustrative placeholders; no calculations or live travel data are connected. The required pull could not run because `.git/FETCH_HEAD` is not writable in this environment.
+**Files changed:** index.html; prompt-logs/maxwhit.md
+
+## 2026-12-03 12:31 (local time)
+**Prompt:**
+> I like it, but can you change the color theme to blue and make it more fun
+
+**Summary of response:** Shifted the page to a brighter blue and violet palette, with playful gradient accents, cool tinted airport cards, and a blue destination illustration. Kept all mockup content and sample values unchanged. The required pull remains blocked because `.git/FETCH_HEAD` is not writable in this environment.
+**Files changed:** index.html; prompt-logs/maxwhit.md
+
+## 2026-12-03 13:26 (local time)
+**Prompt:**
+> when I am typing in a city, can you make the suggestions as i am typing to cities
+
+**Summary of response:** Added native as-you-type city suggestions to both departure and destination fields using a local list of US and international cities. The fields still allow free text and airport names; no external lookup or calculations were added. Pulling remains blocked because `.git/FETCH_HEAD` is not writable in this environment.
+**Files changed:** index.html; prompt-logs/maxwhit.md
+
+## 2026-12-03 13:26 (local time)
+**Prompt:**
+> add more towns in the usa. The pull down menu is in a wierd spot?
+
+**Summary of response:** Replaced the native city dropdown with a custom suggestion menu positioned under each location input, and expanded the local suggestions with US cities and towns across many states. Suggestions filter while typing, while custom city and airport text remains allowed. Pulling remains blocked because `.git/FETCH_HEAD` is not writable in this environment.
+**Files changed:** index.html; prompt-logs/maxwhit.md
