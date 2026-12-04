@@ -79,3 +79,56 @@ No separate project test runner was present; the requested validation and regres
 | Three spaces in each required city field | Reject whitespace-only locations | Departure and destination inline errors displayed | PASS |
 | Traveler count 0, then corrected to 2 travelers | Clear the stale error and allow submission | Error cleared, `aria-invalid` reset to false, submission succeeded | PASS |
 | Narrow mobile layout with an invalid 1.5-traveler count | Show field error without horizontal overflow | Error visible; content and viewport widths both measured 375 CSS pixels; no page errors | PASS |
+
+## 2026-12-04 14:41 (local time)
+**Prompt:**
+> Follow AGENTS.md and record this entire prompt verbatim in prompt-logs/Texastornado3.md. Pull the latest team changes before editing. Review spec.md and the latest implementation.
+>
+> Implement a complete, interactive trip cost calculator integrated into the existing application, preserving the current design and previously validated functionality.
+>
+> 1. Add optional user-entered hotel cost per room per night and number of rooms.
+> 2. Automatically calculate the number of hotel nights from the trip dates.
+> 3. Add optional user-entered total activity cost per traveler.
+> 4. Add customizable vehicle fuel economy in MPG and gasoline price per gallon, retaining existing defaults.
+> 5. Calculate total flight cost as round-trip fare per traveler multiplied by traveler count.
+> 6. Calculate hotel cost as nightly room rate multiplied by rooms and nights.
+> 7. Calculate activity cost as activity cost per traveler multiplied by travelers.
+> 8. Calculate shared fuel cost as total driving miles divided by MPG multiplied by gas price. Do not multiply shared fuel by travelers.
+> 9. Calculate total group cost and average cost per traveler.
+> 10. Calculate budget remaining, amount over budget, and percentage of budget used.
+> 11. Allow explicitly entered zero costs. Distinguish zero from unavailable or blank values.
+> 12. If any required cost component is unavailable, display an incomplete subtotal rather than claiming a complete estimate.
+> 13. Clearly identify user-entered assumptions and sample prices. Do not fabricate live provider prices.
+> 14. Add an attractive responsive expense breakdown with labeled horizontal bars and a dynamic budget progress indicator.
+> 15. Recalculate whenever relevant inputs or selected airports change, using a consistent trip state.
+> 16. Validate all new inputs and handle zero MPG, negative prices, invalid numbers, and missing values safely.
+> 17. Run Playwright tests covering all calculations, under-budget, exact-budget, over-budget, incomplete estimates, zero costs, airport changes, and previous validation regressions.
+> 18. Independently calculate expected test results and compare them with actual app outputs.
+> 19. Record actual results and limitations in my prompt log. Update spec.md only where necessary to accurately document the implemented manual-estimate functionality, preserving existing requirements.
+>
+> Do not introduce paid API dependencies, fabricated live data, unrelated changes, or overwrite teammate work. Run git diff --check, summarize all changes and actual test results, and leave changes uncommitted for review.
+
+**Summary of response:** Pulled the latest team state before editing; added the interactive manual cost calculator, completeness-aware subtotals and budget comparisons, labeled expense bars, and responsive layout behavior. Updated the relevant specification and ran the calculator and validation cases in Playwright; no commits or pushes were made.
+**Files changed:** index.html; spec.md; prompt-logs/Texastornado3.md
+
+**Validation results:**
+
+| Inputs | Expected result | Actual result | Status |
+|---|---|---|---|
+| 2 travelers; $125 USD room/night × 2 rooms × 4 nights; $35 USD activity/traveler; 40 miles; 20 MPG; $5 USD/gallon; $328 USD sample flight/traveler | Flights $656.00 USD + hotel $1,000.00 USD + activities $70.00 USD + shared fuel $10.00 USD = $1,736.00 USD; $868.00 USD average | Independently calculated expected total was $1,736.00 USD; app showed $1,736.00 USD total, $868.00 USD average, and $10.00 USD shared fuel | PASS |
+| Complete total $1,736.00 USD against budgets of $2,000 USD, $1,736 USD, and $1,700 USD | Show $264.00 USD remaining (86.8%), exact-budget $0.00 USD remaining (100.0%), and $36.00 USD over (102.1%) | Under, exact, and over states and amounts matched; displayed percentages were 86.8%, 100.0%, and 102.1% | PASS |
+| Empty budget; $0 USD budget | Empty remains unentered; zero is retained and comparisons avoid division by zero | Empty showed “No group budget entered.”; a complete zero-budget estimate showed the amount over and “Percentage unavailable for a $0.00 USD budget,” with no NaN | PASS |
+| Hotel and activity entered as $0 USD; gas price $0 USD | Explicit zeros stay available; estimate may be complete | Hotel, activity, and shared fuel displayed $0.00 USD and the total remained marked complete | PASS |
+| Hotel rate blank while other components have values | Show unavailable hotel and an incomplete available subtotal; do not make a definitive budget comparison | Hotel showed “Unavailable”; subtotal was $736.00 USD and the budget comparison remained incomplete | PASS |
+| Select OAK instead of SFO with 2 travelers, $125 USD room/night × 2 rooms × 4 nights, $35 USD activity/traveler, 20 MPG, and $5 USD/gallon | Round-trip flight $356 USD × 2; 58 miles ÷ 20 MPG × $5; total $1,796.50 USD | Flight $712.00 USD, shared fuel $14.50 USD, and independently calculated total $1,796.50 USD | PASS |
+| Traveler field empty; counts 0, -1, and 1.5 | Empty defaults to 1; invalid counts are rejected with nearby errors | Empty submitted as 1 traveler; zero, negative, and fractional counts were rejected | PASS |
+| Negative hotel, activity, budget, or gas price; fractional rooms; MPG 0, 0.001, or blank; negative airport flexibility | Reject invalid values with inline validation; accept MPG 0.01 and zero flexibility | All invalid values were rejected; MPG 0.01 and zero-mile flexibility were accepted | PASS |
+| Return date before departure; March 13–15, 2027 dates | Reject invalid date order; calculate two nights across DST transition | Return-date error appeared; date-derived duration was 2 nights | PASS |
+| Correct invalid field after submission error | Clear stale form feedback when all fields are corrected | Stale form error cleared on correction | PASS |
+| Mobile viewport at 375 CSS pixels | No horizontal page overflow | Document client width and scroll width both measured 360 CSS pixels; no horizontal overflow | PASS |
+| Browser console and page errors | No JavaScript errors | No page errors or console errors during the Playwright run | PASS |
+| `git diff --check` | No whitespace errors | Command completed successfully | PASS |
+
+No separate project test runner or live travel-price provider was exercised. The browser tests used the app's clearly labeled sample fare and route data; live airfare, hotel pricing, and provider-backed quote accuracy remain unavailable and are not claimed.
+
+**Final verification after numeric-safety guards (2026-12-04 14:42 local time):** Reran 38 Playwright checks; all 38 passed, with no JavaScript page or console errors. Additional edge inputs included traveler and room counts of `9007199254740992`, activity and hotel amounts that overflow multiplication, a gas price that overflows fuel cost, a subtotal that exceeds the finite numeric range, and a tiny positive budget. Unsafe counts were rejected; calculations that could not be represented stayed unavailable/incomplete rather than displaying `Infinity` or `NaN`.

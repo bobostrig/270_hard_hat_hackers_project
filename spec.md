@@ -19,6 +19,9 @@ Help travelers compare flights and plan estimated trip costs. Travelers enter a 
 - **Departure and return dates (required).** The return date must be after the departure date; trip length is derived from these dates.
 - **Number of travelers (defaults to 1 traveler):** a positive whole-number count.
 - **Total trip budget (optional):** the budget for the whole group, in US dollars.
+- **Hotel cost (optional):** user-entered nightly room rate in US dollars and a positive whole-number room count. Do not assume room occupancy.
+- **Activity cost (optional):** user-entered total activity cost per traveler, in US dollars.
+- **Fuel assumptions:** editable vehicle fuel economy in miles per gallon and gas price in US dollars per gallon; clearly identify these as user assumptions.
 - **Activity interests (optional).**
 - **Hotel preferences (optional).**
 - **Departure-airport flexibility (optional):** the maximum driving distance, in miles, from the departure city for considering alternate departure airports.
@@ -26,11 +29,13 @@ Help travelers compare flights and plan estimated trip costs. Travelers enter a 
 ## Calculations and rules
 
 - **Validate trip details:** Require departure and destination locations and valid departure and return dates. Use the default traveler count when none is entered; reject counts that are not positive whole numbers.
+- **Validate cost assumptions:** Accept non-negative hotel, activity, gas-price, and budget amounts (including explicit zero where optional); require a positive whole-number room count when entered and fuel economy of at least 0.01 MPG. Blank optional hotel or activity costs remain unavailable rather than becoming zero.
 - **Select airports:** Show the two closest airports to the departure city and the two closest to the destination, ordered by estimated driving distance. When departure-airport flexibility is entered, also consider departure airports within that driving-distance limit.
 - **Compare flights:** For each displayed departure and arrival airport combination, show the lowest available fare for the entered travel dates. Identify the lowest fare among displayed options as the cheapest displayed flight. Do not include hotel, activity, or driving costs in this comparison.
 - **Estimate driving and fuel:** Estimate driving distance for each trip leg: departure city to departure airport; arrival airport to destination; destination to the return departure airport; and arrival airport to the departure city. Calculate fuel cost as miles divided by the disclosed vehicle fuel-efficiency assumption in miles per gallon, multiplied by the disclosed US gas price in dollars per gallon. Show the assumptions and their source or date when available. If required route data or assumptions are unavailable, label the affected estimate unavailable.
-- **Estimate trip costs:** Show per-traveler and group estimates with included components identified. Use each price's stated basis: multiply per-traveler costs by traveler count and count trip-level shared costs once. Do not invent hotel occupancy or other pricing assumptions. Mark missing components unavailable and identify totals as incomplete when any expected component is unavailable.
-- **Compare against budget:** Compare a complete group estimate with the optional group budget and show the amount under or over budget. If the estimate is incomplete, show the available subtotal and explain that the budget comparison is incomplete.
+- **Estimate trip costs:** Calculate a sample round-trip flight fare per traveler times traveler count; hotel rate per room per night times rooms times date-derived hotel nights; activity cost per traveler times traveler count; and shared fuel cost as total route miles divided by MPG times gas price (do not multiply shared fuel by travelers). Show per-traveler and group estimates with included components identified. Do not invent hotel occupancy or other pricing assumptions. An explicitly entered zero is a known cost; a blank cost is unavailable. Show an available subtotal, not a complete total, when any expected component is unavailable.
+- **Compare against budget:** For a complete group estimate and optional group budget, show remaining or over-budget amount and percentage of budget used, with a labeled progress indicator. Do not divide by a zero-dollar budget; explain when the percentage is unavailable. If the estimate is incomplete, show the available subtotal and explain that definitive remaining/over-budget amounts are not calculated.
+- **Distinguish estimates from prices:** Identify flight fares as illustrative samples, not live provider prices. Identify editable hotel, activity, fuel-efficiency, and gas-price values as user-entered assumptions. Do not claim a quote or confirmed price.
 - **Handle unavailable data:** Do not present unavailable prices, routes, or estimates as confirmed costs. Explain when results or estimates cannot be provided.
 
 ## Outputs
@@ -40,8 +45,8 @@ Help travelers compare flights and plan estimated trip costs. Travelers enter a 
 - **Driving and fuel estimates:** Estimated distance and fuel cost for each trip leg, plus the total for all legs. Show vehicle-efficiency and gas-price assumptions.
 - **Hotel suggestions (optional):** Available hotels near the destination, with location, price, and pricing basis where available.
 - **Activity suggestions (optional):** Activities near the destination, with location and estimated cost and pricing basis where available.
-- **Estimated trip cost:** Per-traveler and group estimates identifying included flight, fuel, hotel, and activity costs, and clearly marking incomplete estimates.
-- **Budget comparison:** For a complete group estimate, show the amount under or over the entered group budget. For an incomplete estimate, show an available subtotal and explain that comparison is incomplete.
+- **Estimated trip cost:** An expense breakdown with flight, hotel, activity, and shared fuel costs; per-traveler average and group total when complete; an available subtotal and clear incomplete status otherwise. Show a labeled bar for each component and identify sample fares and user assumptions.
+- **Budget comparison:** A progress indicator and, for a complete group estimate, amount remaining or over budget and percentage used. For an incomplete estimate, show the available subtotal and explain that definitive comparison is incomplete.
 
 ## Screens
 
@@ -67,8 +72,8 @@ For each check, record the inputs, expected behavior, observed behavior, and pas
 - **Invalid trip inputs:** Try missing locations or dates, a return date on or before departure, malformed dates, and zero, negative, fractional, or malformed traveler counts. Confirm invalid searches are prevented with clear feedback.
 - **Airport selection:** Check the two closest airports for both locations and enter departure-airport flexibility. Confirm eligible alternate departure airports respect the entered mileage limit and displayed choices include distance and time units.
 - **Flight comparison:** Supply multiple airport-pair fares and verify the lowest displayed fare is identified. Try ties, missing prices, and malformed prices; confirm ties are handled consistently and unusable fares are not presented as valid comparisons. Confirm trip add-on costs do not affect flight comparison.
-- **Fuel estimates:** Use known route distances, vehicle-efficiency assumptions, and gas prices to verify each leg and the combined estimate. Try missing route data or assumptions and confirm affected estimates are labeled unavailable.
-- **Trip cost and budget:** Check per-traveler costs, group multiplication, and trip-level costs counted once. Try a complete estimate under and over budget, plus missing components; confirm complete estimates show the correct comparison and incomplete estimates show a subtotal without a definitive under/over result.
+- **Fuel estimates:** Use known route distances, editable vehicle-efficiency assumptions, and gas prices to verify each leg and the combined estimate. Try zero MPG, negative or malformed gas prices, missing assumptions, and missing route data; confirm invalid assumptions are rejected and unavailable routes or costs are not included as complete fuel costs.
+- **Trip cost and budget:** Independently verify sample round-trip fare × travelers, hotel rate × rooms × date-derived nights, activity cost × travelers, shared fuel (not multiplied by travelers), group totals, and per-traveler averages. Test under-budget, exact-budget, over-budget, zero budget, explicit zero costs, blank/missing components, and partial hotel details. Confirm complete estimates show correct comparisons and incomplete estimates show only an available subtotal without a definitive remaining/over-budget result.
 - **Optional preferences and suggestions:** Test blank and populated activity interests, hotel preferences, and airport flexibility. Confirm optional values do not block a valid search and suggestions remain separate from flight comparison.
 - **Labels and layout:** Confirm prices use US dollars, distances use miles, fuel efficiency uses miles per gallon, and every displayed number has its unit or meaning. Check desktop and mobile layouts for readable, usable inputs, results, labels, and feedback.
 - **Unavailable or malformed results:** Simulate no results, unavailable external data, and malformed result fields. Confirm the app gives understandable feedback and does not show broken or misleading options.
