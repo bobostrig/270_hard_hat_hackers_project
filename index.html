@@ -56,7 +56,7 @@
           <div class="line"></div><h3>Estimated trip cost</h3><p class="sub">Sample totals · shared fuel shown once for the group</p>
           <div class="cost-summary"><div class="cost-box"><span>Per traveler · estimated</span><strong id="traveler-total">$328</strong><em>USD · flight only</em></div><div class="cost-box"><span id="traveler-count-summary">Group of 2 travelers · subtotal</span><strong id="group-total">$662.40</strong><em>USD · flight + shared fuel</em></div></div>
           <table class="cost-list"><tbody><tr><td>Flight · $328 USD × 2 travelers</td><td>$656 USD</td></tr><tr><td>Fuel · shared trip cost</td><td id="fuel-cost-line">$6.40 USD</td></tr><tr><td>Hotel · pricing unavailable</td><td>Unavailable</td></tr><tr><td>Activities · pricing unavailable</td><td>Unavailable</td></tr><tr><td>Available subtotal</td><td id="subtotal-line">$662.40 USD</td></tr></tbody></table>
-          <div class="incomplete" id="budget-note">Incomplete estimate · hotel and activity prices are unavailable. The available subtotal is $662.40 USD; budget comparison is incomplete.</div><div class="budget">Group budget: $1,800 USD · no definitive under/over comparison while the estimate is incomplete.</div>
+          <div class="incomplete" id="budget-note">Incomplete estimate · hotel and activity prices are unavailable. The available subtotal is $662.40 USD; budget comparison is incomplete.</div><div class="budget" id="budget-display">Group budget: $1,800 USD · no definitive under/over comparison while the estimate is incomplete.</div>
         </article>
       </div>
       <div class="extras"><article class="card panel"><h3>Hotel suggestions</h3><p class="sub">Near your destination · sample listings</p><div class="suggestion"><span><strong>Harbor House Hotel</strong><small>Embarcadero · sample listing · 4 nights</small></span><strong>Unavailable</strong></div><div class="suggestion"><span><strong>Juniper Union Square</strong><small>Union Square · sample listing · 4 nights</small></span><strong>Unavailable</strong></div><p class="sub">Prices and per-room/per-person basis unavailable.</p></article>
@@ -318,8 +318,8 @@
     }
     function updateBudgetDisplay() {
       const budget = document.getElementById('budget').value;
-      document.getElementById('budget-display').textContent = budget && Number.isFinite(Number(budget))
-        ? `Group budget: $${Number(budget).toFixed(2)} USD · comparison incomplete while trip costs are unavailable.`
+      document.getElementById('budget-display').textContent = budget !== '' && Number.isFinite(Number(budget))
+        ? `Group budget: $${Number(budget).toFixed(2)} USD · budget comparison incomplete.`
         : 'No group budget entered.';
     }
     function updateTravelerSummary() {
