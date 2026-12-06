@@ -14,6 +14,122 @@
 **Summary of response:** Read the repository instructions, proposal, application, and existing student logs; performed a comprehensive static audit of implementation coverage, bugs, validation gaps, UX opportunities, documentation, and prioritized individual work. Updated only this individual prompt log.
 **Files changed:** prompt-logs/Texastornado3.md
 
+## 2026-12-06 10:32 (local time)
+**Prompt:**
+> Follow all instructions in AGENTS.md and record this entire prompt verbatim in my individual prompt log at prompt-logs/Texastornado3.md.
+>
+> I am Sawyer Schenewark, GitHub username Texastornado3. I am resuming work after being away for two days. My last major contribution was commit 5e7773b, which implemented the interactive trip cost calculator, budget visualization, and extensive validation.
+>
+> I have successfully pulled the latest team changes, and the current repository is at commit 31d4e40.
+>
+> Perform a comprehensive project status audit before making any application changes.
+>
+> 1. Read AGENTS.md, spec.md, index.html, all team prompt logs, and any other relevant project files.
+> 2. Review all Git commits and changes between 5e7773b and the current HEAD.
+> 3. Explain exactly what my teammates implemented while I was away.
+> 4. Identify which specification phases are complete, partially complete, and incomplete.
+> 5. Determine whether airport flexibility filtering, nearest-airport calculations, flight comparisons, hotel recommendations, activity recommendations, and destination-specific content are now implemented.
+> 6. Verify that my previous trip calculator, input validation, budget visualization, and cost calculations still work correctly.
+> 7. Run Playwright regression tests on the current application and record actual results.
+> 8. Identify any bugs, broken functionality, incorrect calculations, misleading information, or regressions introduced by recent changes.
+> 9. Identify any unmet requirements in spec.md.
+> 10. Check whether README documentation, screenshots, data source attribution, deployment instructions, validation evidence, and team contribution reports are present.
+> 11. Provide a prioritized list of the ten most valuable remaining improvements I could implement.
+> 12. Distinguish essential assignment requirements from optional enhancements.
+> 13. Identify opportunities to improve the application’s wow factor without sacrificing functionality.
+> 14. Review my individual prompt log and explain the seven lines added since my last contribution.
+> 15. Estimate project completion by requirement, without claiming an actual grade.
+> Do not modify application code, remove existing requirements, or overwrite teammates' work. Only update my individual prompt log with this prompt, actual audit findings, and validation results. Leave any changes uncommitted for my review.
+
+**Summary of response:** Performed a read-only project status audit at current HEAD 31d4e40, reviewed commits 68122aa through 31d4e40 and all prompt logs, ran Playwright desktop/mobile regressions, and recorded the findings and seven-line log history below. No application code was modified.
+**Files changed:** prompt-logs/Texastornado3.md
+
+**Repository state:** I verified the pulled state is at commit 31d4e40 on `main`, with no worktree changes before this audit entry. `git diff --check` passed. The only change made was appending this audit to Sawyer's individual prompt log.
+
+**Git changes between Sawyer's commit 5e7773b and HEAD:** Commit 3856354, by Ethan Thompson, backfilled Sawyer's prompt asking how many building stages were complete. Commit 68122aa added a runtime OurAirports CSV directory and curated-city fallback, $450 USD generic fare and 18/32-mile route guesses, updated flight comparisons, and spec wording. Commit 4908f28 added a complete four-leg driving/fuel presentation, assumptions above the table, four-leg route labels, and an airplane image asset. Commit 39e6853 added fictional hotel recommendations for curated destinations, selectable $120 USD and $180 USD per-room-per-night samples, manual-versus-automatic hotel nights, and hotel-cost/spec updates. Commit 31d4e40 completed Step 5 work by fixing airport flexibility filtering, malformed fare handling, hotel button behavior, route descriptions, and narrow-screen layout.
+
+**Teammate implementation audit:** Ethan's work added runtime commercial-airport search with a curated fallback, more comprehensive nearby-airport cards, live browser updates for city and airport changes, pair-specific and fallback flight displays, four-leg shared-fuel calculations, user-facing fuel assumptions, fictional hotel options for curated destinations, automatic/manual hotel nights, and a focused desktop/mobile validation pass. The app also gained a blue-gradient hero and airplane artwork.
+
+**Spec phase assessment:**
+- **Phase 1 - Partially complete:** The responsive single-file form and validation shell exist and sample values are clearly disclosed, but Stage 1's provider feasibility and safe browser-access checks are not delivered as an application feature or report. Manual estimates satisfy the mockup portion.
+- **Phase 2 - Partially complete:** Airport search and curated fallback work is implemented. Pair-specific and $450 USD fallback flight estimates are displayed, but no live provider passed Stage 1 and no live authorized flight price source is connected.
+- **Phase 3 - Complete at the static/manual-estimate level:** Four-leg route estimates, MPG and gallon-price assumptions, shared fuel, sample and guess labels, and unavailable/missing-assumption handling are implemented.
+- **Phase 4 - Complete at the fictional-manual-estimate level:** Selectable fictional hotel rates, manual room and night inputs, per-traveler/group calculations, and under/exact/over budget comparisons are implemented. It is not complete for live hotel pricing.
+- **Phase 5 - Partially complete:** Desktop/mobile browser checks and some simulated-unavailable-data checks are recorded, but there is no persistent test suite, publication/deployment verification, or complete provider-backed release evidence.
+
+**Feature determination:**
+- Airport flexibility filtering: Implemented. At 45 miles PVU was excluded from a Salt Lake City search, and at 60 miles PVU was included; four eligible airport-pair cards appeared.
+- Nearest-airport calculations: Curated city data is explicitly used and CSV matches are limited to up to two available entries, but geographic nearest ranking is not guaranteed for runtime CSV results. This is therefore partial. The specification now accurately says choices are not guaranteed to be closest.
+- Flight comparisons: Implemented for displayed pair-specific sample fares and the labeled $450 USD fallback. Lowest displayed fare is identified; no live fare claim is made.
+- Hotel recommendations: Implemented for curated destinations with two fictional $120 USD and $180 USD sample listings. Unlisted destinations show unavailable-sample guidance. This is fictional, not live availability.
+- Activity recommendations: The interest multi-select and activity cards are implemented, but activity data is a fixed San Francisco catalog even for Denver and other destinations. Destination-generic local recommendations are missing.
+- Destination-specific content: Only the existing Salt Lake City/San Francisco and a curated subset of destination hotel/airport mappings are meaningfully destination-specific. The heading and hotel cards update, but activity and descriptive destination content do not consistently follow the selected destination.
+
+**Current Playwright regression results:**
+
+| Inputs or scenario | Expected result | Actual result | Status |
+|---|---|---|---|
+| Initial page; 2 travelers, $125 USD/night, 2 rooms, $35 USD/traveler, 20 MPG, $5 USD/gallon, $2,000 USD budget | Total $1,736 USD; average $868 USD; fuel $10 USD | App showed $1,736.00 USD, $868.00 USD, and $10.00 USD shared fuel | PASS |
+| Budgets $1,736 USD and $1,700 USD | Exact $0 remaining and $36 over states | App showed 100.0% exact state and $36.00 USD over | PASS |
+| Manual hotel nights 6; $125 USD/night, 2 rooms | Hotel $1,500 USD; total $2,236 USD | Hotel $1,500.00 USD; total $2,236.00 USD | PASS |
+| Manual nights 6 across May 20-22 date change | Manual nights remain 6 | 6 nights persisted and hotel cost remained $1,500.00 USD | PASS |
+| Automatic mode after dates changed to May 20-22 | Automatic mode returns to 2 nights | Summary reported 2 nights and hotel cost $500.00 USD | PASS |
+| Manual nights 0 and submit | Inline positive-whole-number rejection | Inline error shown and field marked aria-invalid=true | PASS |
+| Change arrival to OAK | Flight $712 USD; fuel 58 miles × $5/gallon ÷ 20 MPG = $14.50 USD; total $1,796.50 USD | Flight $712.00 USD, fuel $14.50 USD, total $1,796.50 USD | PASS |
+| Change destination to Denver | Denver hotel samples | Denver Sample Inn/Hotel $120/$180 USD replaced the San Francisco samples | PASS |
+| Change destination to Denver | Destination-specific activities | Still showed Ferry Building, SFMoMA, and Waterfront walk; this is a confirmed regression/gap | FAIL |
+| Change destination to Tokyo | Unknown destination placeholder and no hotel samples | One GUESS arrival placeholder plus no hotel samples; unknown-city behavior was understandable, although a strict two-option-per-side test is not guaranteed by the spec's placeholder fallback | PASS |
+| 45-mile flexibility for Salt Lake City | PVU excluded | PVU excluded; SLC remained | PASS |
+| 60-mile flexibility | PVU included | PVU included and PVU/SLC × SFO/OAK comparisons rendered | PASS |
+| 375 CSS pixel viewport | No horizontal overflow | Document width and scroll width were both 360 CSS pixels | PASS |
+| Desktop browser page and console | No JavaScript errors | No page or console JavaScript errors in this Playwright run | PASS |
+
+**Bugs, regressions, and misleading behavior:**
+- Destination-specific activity recommendations do not follow the selected destination and repeatedly present San Francisco activities for Denver, Tokyo, or other cities. This is the clearest remaining user-facing bug.
+- Selecting a fictional hotel sample then manually editing the nightly rate leaves `selectedSampleHotel` truthy, so the trip-cost source can still describe the value as a fictional sample instead of a user-entered assumption. This is misleading.
+- The runtime CSV is not guaranteed to reflect network availability or recent airport data; no local CSV fallback exists for airport search beyond curated entries.
+- Runtime CSV matching returns up to two municipality entries rather than proving geographic nearest ranking. The revised spec correctly softens this claim, but assignment behavior should not call them nearest if they are not ranked by coordinates.
+- Hotel night mode is implemented, but submission's itinerary-trip summary reports date-derived trip nights rather than a distinct manual hotel stay. The separate hotel summary and cost do update correctly, so this is clarification risk rather than a proven calculation error.
+- The result heading and destination image remain based on city name and static-style copy rather than real destination-specific information.
+- No paid or live provider data is integrated, as intended by the static-page out-of-scope constraint.
+
+**Unmet specification requirements:**
+- Live or authorized flight and hotel price providers, provider attribution, freshness, and retrieval time are not implemented. This is required for production Stage 5 but is appropriately unavailable in the static proposal if no authorized provider exists.
+- Live route/traffic data and provider-backed hotel/activity data are missing.
+- Activity recommendations lack verified locations/costs and destination-specific cataloging.
+- The CSV and route fallbacks are not repository-backed robust local fallbacks; directory failure behavior depends on the runtime network fetch and the curated list.
+- Persistent automated test evidence beyond prompt-log text is absent.
+- README, screenshots, deployment instructions, submission instructions, and team contribution reports are absent.
+- Full public production/release checks and physical-device browser coverage remain absent.
+
+**Documentation and submission audit:**
+- README.md: Not present.
+- Screenshots: No screenshot assets or screenshot report present.
+- Data attribution: Airport CSV and OpenStreetMap attribution are present in the app, with fictional hotel and sample-fare labels. A formal source/date/retrieval section and live-provider limitation report are not documented outside spec/prompt logs.
+- Deployment instructions: No README or deployment guide. GitHub Pages cannot be verified from repository files alone.
+- Validation evidence: Extensive Playwright evidence exists in prompt logs, but not in a persistent test file or shareable validation report.
+- Team contribution report: Individual prompt logs exist, but no consolidated team roles/contribution or submission report exists.
+
+**Prioritized ten improvements:**
+1. **Essential:** Replace the fixed San Francisco activity catalog with destination-aware catalog entries or clearly label all activities as San Francisco-only examples; otherwise the feature is misleading.
+2. **Essential:** Track whether a hotel sample is still selected or has been manually edited, and update the label/source accordingly.
+3. **Essential:** Persist and document a repeatable Playwright validation suite in the repository rather than relying only on prompt-log evidence.
+4. **Essential:** Add a README with setup, use, sample-data limitations, GitHub Pages deployment, validation, source attribution, and team members.
+5. **Essential:** Add an audit/report page or submission document with screenshots and team contribution summaries.
+6. **Essential:** Improve destination-specific hotel/activity content for curated cities and make unlisted destinations clearly generic.
+7. **Essential:** Improve airport ranking or relabel runtime CSV choices as matches rather than nearest; add coordinate-based sorting if the current data cannot prove nearness.
+8. **Important enhancement:** Add a local CSV mirror or cached generated airport index so airport search survives network failure.
+9. **Essential/optional hybrid:** Add real provider integration only if authorized browser-safe provider terms, credentials, freshness, and attribution are available. Otherwise keep the static estimates clearly labeled.
+10. **Wow factor:** Add polished destination imagery, loading/empty states, share/download trip summary, and compact print/export controls without adding live claims or sacrificing mobile readability.
+
+**Essential versus optional:** Essential assignment requirements are responsive application behavior, valid trip input, airport/flexibility behavior, displayed flight comparisons, four-leg fuel estimates, hotel/manual nights, trip totals, budget states, clear unavailable labels, source/estimate attribution, validation evidence, and submission documentation. Live provider APIs and a real live cheapest-fare guarantee are optional under the static proposal because no authorized feed is assumed. Interactive polish, screenshots, export/share controls, and advanced destination art are enhancements.
+
+**Wow-factor opportunities:** Add destination-specific visual themes and a coherent route timeline, animated but restrained expense bars and budget transitions, a compact trip summary card, prefilled scenario presets, print/download, empty-state illustrations, and clear source chips. Keep every estimate labeled and preserve the existing blue visual language.
+
+**Completion estimate:** This is a rough requirement estimate, not a grade. Core interface and static/mock behavior are approximately 80-85% complete; airport, flight, fuel, hotel, and manual calculator functionality are approximately 75-80% complete; destination-specific and activity completeness is approximately 35-45%; live-data/provider and formal release readiness are approximately 5-15%; validation/documentation/submission evidence is approximately 50-60% complete. Overall project status is approximately 70-75% complete against spec, with the largest remaining work being destination activity correctness, documentation/submission evidence, automated validation persistence, and provider-backed data if available.
+
+**Sawyer log review - seven lines since the last contribution:** Commit 3856354 added exactly seven lines to Sawyer's prompt log after 5e7773b: one blank line, a date heading, the `**Prompt:**` label, the prompt text, a blank line, the summary line, and the files-changed line. The entry records Sawyer's concise stage-completion question and Ethan's response that no complete stage could be claimed yet. It does not alter `index.html`, `spec.md`, or Sawyer's application contribution.
+
 ## 2026-12-04 13:48 (local time)
 **Prompt:**
 > Texastornado3
