@@ -237,3 +237,61 @@
 
 **Summary of response:** Added curated airport entries to airport search as a fallback to the runtime CSV, aligned missing-route and fare labels and requirements with the chosen fixed estimates, and backfilled the recent conversation prompts. Browser validation passed for airport search, route and fare fallbacks, calculations, budgets, invalid inputs, and mobile layout.
 **Files changed:** index.html; spec.md; prompt-logs/bobostrig.md
+
+## 2026-12-05 20:34 (local time; backfilled)
+**Prompt:**
+> Start step 3 on the plan in spec.md
+
+**Summary of response:** Reviewed the existing four-leg fuel calculation and planned its completion and validation. This prompt was recorded after Plan Mode ended.
+**Files changed:** prompt-logs/bobostrig.md
+
+## 2026-12-05 20:34 (local time; backfilled)
+**Prompt:**
+> I want the fuel to go to the airport, from the airport to stay, from stay to airport, and from airport home
+
+**Summary of response:** Confirmed the four-leg sequence and that the destination city represents the stay. This prompt was recorded after Plan Mode ended.
+**Files changed:** prompt-logs/bobostrig.md
+
+## 2026-12-05 20:35 (local time)
+**Prompt:**
+> Please implement the plan.
+
+**Summary of response:** Labeled the four driving legs, disclosed the home and stay locations and symmetric return-drive assumption, and updated the specification. Browser checks exercised sample and guessed routes, airport changes, invalid or missing fuel inputs, zero gas price, and missing airport choices.
+**Files changed:** index.html; spec.md; prompt-logs/bobostrig.md
+
+**Validation results:** Salt Lake City to San Francisco via SLC and SFO at 20 MPG and $4 USD per gallon: expected and observed leg distances 7, 13, 13, and 7 miles, fuel costs $1.40, $2.60, $2.60, and $1.40 USD, and total 40 miles and $8.00 USD: PASS. Selecting OAK: expected and observed 58 miles and $11.60 USD: PASS. Paris fallback routes: expected and observed best-guess labels: PASS. Zero MPG and blank gas price: expected and observed unavailable fuel: PASS. Zero gas price: expected and observed $0.00 USD fuel: PASS. Blank departure city and gas price: expected and observed unavailable affected legs and group fuel with an incomplete subtotal: PASS (initial automated assertion was case-sensitive; observed output confirmed incomplete status). Full spec validation suite was not rerun; unrelated cases remain unverified in this turn.
+
+## 2026-12-05 20:37 (local time)
+**Prompt:**
+> Where does it show the fuel cost on the page?
+
+**Summary of response:** Explained that the Driving & fuel estimate table shows fuel per leg and for all legs, and that the trip cost breakdown repeats the shared fuel amount. Identified the vehicle fuel economy and gas price inputs used for the estimate.
+**Files changed:** prompt-logs/bobostrig.md
+
+## 2026-12-05 20:38 (local time)
+**Prompt:**
+> What is the price per gallon of gas
+
+**Summary of response:** Explained that the app defaults to $4.00 USD per gallon, an editable user assumption rather than a live gas price.
+**Files changed:** prompt-logs/bobostrig.md
+
+## 2026-12-05 20:39 (local time)
+**Prompt:**
+> I would like that listed at the top of driving and fuel estimate
+
+**Summary of response:** Moved the gas price and fuel economy assumptions above the driving-leg table and kept the gas price visible even if fuel economy is invalid. Browser checks confirmed the default $4.00 USD per gallon, a change to $5.25 USD per gallon and resulting $8.40 USD fuel estimate, invalid MPG handling, and blank gas price handling; the full spec validation suite was not rerun.
+**Files changed:** index.html; prompt-logs/bobostrig.md
+
+## 2026-12-05 20:41 (local time)
+**Prompt:**
+> Can you put a nice image of an airplane on the plane somewhere and a nice background image dealing with airplanes
+
+**Summary of response:** Generated an airplane-over-clouds image and added it to the page banner and a subdued page background. Browser checks confirmed the image loads and desktop and mobile layouts have no horizontal overflow; the full spec validation suite was not rerun.
+**Files changed:** index.html; assets/airplane-sky.png; prompt-logs/bobostrig.md
+
+## 2026-12-05 20:42 (local time)
+**Prompt:**
+> Is there anything else needed for step 3?
+
+**Summary of response:** Reviewed the step requirements and recorded browser checks. Explained that the feature is in place but remaining fuel edge cases and the full required specification validation should be run, and that changes remain uncommitted and unpushed after the prior rejected request.
+**Files changed:** prompt-logs/bobostrig.md

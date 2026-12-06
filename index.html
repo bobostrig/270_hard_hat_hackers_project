@@ -27,7 +27,10 @@
     .brand-mark{background:linear-gradient(145deg,#4e82ff,#6848e8);box-shadow:0 5px 12px #3768e844}.top-label{background:#fff}.eyebrow{color:#536fe0}.search{background:linear-gradient(110deg,#3476f6,#644fe8);box-shadow:0 8px 18px #436de833}.sample-tag{background:#fff0c7;color:#815713}.airport:nth-child(1){background:#f2f7ff}.airport:nth-child(2){background:#f7f3ff}.airport:nth-child(3){background:#effbff}.airport:nth-child(4){background:#f3f9ff}.badge{background:#e8f5ff;color:#2360bd}.cheapest{background:#edf8ff;border-color:#cde9ff}.destination{background:linear-gradient(105deg,#173c88e8,#375dc655),linear-gradient(135deg,#91c9ff 0%,#3f83d2 42%,#d5b9ff 43%,#678ded 70%,#2251a6)}.destination:before{background:#d4f8ff50}
     .city-field{position:relative}.suggestions{position:absolute;z-index:5;top:calc(100% - 23px);left:0;right:0;padding:5px;background:white;border:1px solid #dce6f6;border-radius:11px;box-shadow:0 12px 28px #1e376a24;max-height:220px;overflow-y:auto}.suggestions[hidden]{display:none}.suggestions button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:9px 10px;border-radius:7px;color:var(--ink);font-size:13px}.suggestions button:hover,.suggestions button:focus{outline:0;background:#eef4ff;color:#2859c5}.choose-airport{margin-top:8px;border:1px solid #cbd9fb;background:#fff;color:#315ac0;border-radius:7px;padding:6px 9px;font-size:11px;font-weight:700}.choose-airport:hover{background:#edf3ff}
     .multi-picker{position:relative}.field-label{font-weight:650;font-size:12px}.multi-trigger{height:43px;width:100%;text-align:left;border:1px solid #d6dfda;border-radius:9px;background:white;color:var(--ink);padding:0 12px}.multi-menu{position:absolute;z-index:6;top:calc(100% + 5px);left:0;right:0;padding:7px;background:white;border:1px solid #dce6f6;border-radius:11px;box-shadow:0 12px 28px #1e376a24}.multi-menu[hidden]{display:none}.multi-menu label{display:flex;align-items:center;gap:9px;padding:8px;border-radius:7px;font-size:13px;font-weight:500}.multi-menu label:hover{background:#eef4ff}.multi-menu input{accent-color:#3768e8}
-    @media(max-width:760px){.shell{padding:0 16px}.topbar{height:64px}.hero{padding-top:28px}.form-card{padding:18px}.form-grid{grid-template-columns:1fr 1fr}.grid,.extras{grid-template-columns:1fr}.results-title{align-items:start;flex-direction:column;gap:8px}.form-bottom{align-items:stretch;flex-direction:column}.search{width:100%}}
+    body{background:linear-gradient(rgba(241,246,255,.94),rgba(241,246,255,.94)),url('assets/airplane-sky.png') center top / cover fixed}
+    .hero{margin:28px 0 24px;padding:42px 32px;min-height:230px;display:flex;flex-direction:column;justify-content:center;border:1px solid #dce6f6;border-radius:20px;background:linear-gradient(90deg,rgba(250,252,255,.97) 0%,rgba(250,252,255,.91) 36%,rgba(250,252,255,.18) 72%),url('assets/airplane-sky.png') center / cover;box-shadow:var(--shadow)}
+    .hero .intro{max-width:430px}
+    @media(max-width:760px){.shell{padding:0 16px}.topbar{height:64px}.hero{margin:20px 0;padding:26px 20px;min-height:220px;background-position:center,68% center}.form-card{padding:18px}.form-grid{grid-template-columns:1fr 1fr}.grid,.extras{grid-template-columns:1fr}.results-title{align-items:start;flex-direction:column;gap:8px}.form-bottom{align-items:stretch;flex-direction:column}.search{width:100%}}
     @media(max-width:430px){.form-grid,.airport-pair{grid-template-columns:1fr}.top-label{font-size:10px}.panel{padding:16px}.flight{grid-template-columns:1fr auto}.flight .badge{grid-column:1/-1;justify-self:start}.legs{font-size:11px}.legs th{font-size:9px}.cost-summary{grid-template-columns:1fr 1fr}.suggestion strong{white-space:normal}}
   </style>
 </head>
@@ -72,8 +75,9 @@
           <div class="cheapest" id="cheapest-note">Sample fares are illustrative placeholders. Live flight prices unavailable.</div>
         </article>
         <article class="card panel"><h3>Driving &amp; fuel estimate</h3><p class="sub" id="fuel-summary">Estimated distance and fuel cost by trip leg · illustrative sample routes</p>
+          <p class="assumption" id="fuel-assumption-summary">User assumptions: gas price $4.00 USD per gallon · vehicle fuel economy 25 MPG.</p>
           <table class="legs"><thead><tr><th>Trip leg</th><th>Distance</th><th>Driving time</th><th>Fuel estimate</th></tr></thead><tbody><tr><td id="leg1-name">Salt Lake City → SLC</td><td id="leg1-distance">7 miles</td><td id="leg1-time">15 minutes</td><td id="leg1-fuel">$1.12 USD</td></tr><tr><td id="leg2-name">SFO → San Francisco</td><td id="leg2-distance">13 miles</td><td id="leg2-time">25 minutes</td><td id="leg2-fuel">$2.08 USD</td></tr><tr><td id="leg3-name">San Francisco → SFO</td><td id="leg3-distance">13 miles</td><td id="leg3-time">25 minutes</td><td id="leg3-fuel">$2.08 USD</td></tr><tr><td id="leg4-name">SLC → Salt Lake City</td><td id="leg4-distance">7 miles</td><td id="leg4-time">15 minutes</td><td id="leg4-fuel">$1.12 USD</td></tr><tr><td><strong>All trip legs</strong></td><td id="total-distance"><strong>40 miles</strong></td><td id="total-time"><strong>80 minutes</strong></td><td id="total-fuel"><strong>$6.40 USD</strong></td></tr></tbody></table>
-          <div class="assumption"><span id="fuel-assumption-summary">Editable user assumptions: 25 MPG · $4.00 USD per gallon.</span> If route data is missing, the page uses a best guess of 18 miles and 30 minutes for the first airport option or 32 miles and 50 minutes for the second. Guesses are not measured routes. <a href="https://www.openstreetmap.org/copyright">Airport directory: © OpenStreetMap contributors.</a></div>
+          <div class="assumption">Home is the departure city and the place of stay is the destination city. Return drives use the same distance and time as their outbound drives. If route data is missing, the page uses a best guess of 18 miles and 30 minutes for the first airport option or 32 miles and 50 minutes for the second. Guesses are not measured routes. <a href="https://www.openstreetmap.org/copyright">Airport directory: © OpenStreetMap contributors.</a></div>
           <div class="line"></div><h3>Estimated trip cost</h3><p class="sub">Sample flight fares and your cost assumptions · shared fuel counted once</p>
           <div class="cost-summary">
             <div class="cost-box"><span id="group-cost-title">Available subtotal · incomplete</span><strong id="group-total">$334.40 USD</strong><em id="group-cost-basis">Flight + shared fuel · hotel and activities unavailable</em></div>
@@ -388,10 +392,10 @@
       const departure = routeForAirport('departure', departureCity, tripState.departureAirport);
       const arrival = routeForAirport('arrival', destinationCity, tripState.arrivalAirport);
       const legs = [
-        { name: `${departureCity} → ${tripState.departureAirport}`, route: departure },
-        { name: `${tripState.arrivalAirport} → ${destinationCity}`, route: arrival },
-        { name: `${destinationCity} → ${tripState.arrivalAirport}`, route: arrival },
-        { name: `${tripState.departureAirport} → ${departureCity}`, route: departure }
+        { name: `Home (${departureCity || 'unavailable'}) → departure airport (${tripState.departureAirport || 'unavailable'})`, route: departure },
+        { name: `Arrival airport (${tripState.arrivalAirport || 'unavailable'}) → stay (${destinationCity || 'unavailable'})`, route: arrival },
+        { name: `Stay (${destinationCity || 'unavailable'}) → return airport (${tripState.arrivalAirport || 'unavailable'})`, route: arrival },
+        { name: `Arrival airport (${tripState.departureAirport || 'unavailable'}) → home (${departureCity || 'unavailable'})`, route: departure }
       ];
       let totalMiles = 0;
       let totalMinutes = 0;
@@ -418,9 +422,9 @@
       document.getElementById('total-distance').innerHTML = `<strong>${hasAnyRoute ? `${usesGuess ? 'Best-guess total: ' : ''}${totalMiles.toFixed(1)} miles${allRoutesKnown ? '' : ' · partial'}` : 'Unavailable'}</strong>`;
       document.getElementById('total-time').innerHTML = `<strong>${hasAnyRoute ? `${usesGuess ? 'Best-guess total: ' : ''}${Math.round(totalMinutes)} minutes${allRoutesKnown ? '' : ' · partial'}` : 'Unavailable'}</strong>`;
       document.getElementById('total-fuel').innerHTML = `<strong>${partialFuelCost == null ? 'Unavailable' : `${usesGuess ? 'Best guess: ' : ''}${formatUSD(partialFuelCost)}${allRoutesKnown ? '' : ' · partial'}`}</strong>`;
-      document.getElementById('fuel-assumption-summary').textContent = hasFuelAssumptions
-        ? `Editable user assumptions: ${tripState.mpg} MPG · ${formatUSD(tripState.gasPrice)} per gallon.`
-        : 'Fuel assumptions unavailable · enter valid MPG and gas price.';
+      const gasAssumption = tripState.gasPrice != null && tripState.gasPrice >= 0 ? `${formatUSD(tripState.gasPrice)} per gallon` : 'unavailable';
+      const mpgAssumption = tripState.mpg != null && tripState.mpg >= 0.01 ? `${tripState.mpg} MPG` : 'unavailable';
+      document.getElementById('fuel-assumption-summary').textContent = `User assumptions: gas price ${gasAssumption} · vehicle fuel economy ${mpgAssumption}.`;
 
       const fareKey = `${tripState.departureAirport}-${tripState.arrivalAirport}`;
       const fareHasAirportPair = airportsForCity(departureCity).some(item => item.iata === tripState.departureAirport) && airportsForCity(destinationCity).some(item => item.iata === tripState.arrivalAirport);
