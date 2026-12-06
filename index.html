@@ -160,8 +160,8 @@
       .catch(() => { directoryStatus.textContent = 'Directory unavailable'; directoryStatus.title = 'Check your connection and reload to try again.'; });
     airportSearch.addEventListener('input', () => {
       const query = airportSearch.value.trim().toLocaleLowerCase(); airportResults.replaceChildren();
-      if (query.length < 2 || !airports.length) { airportResults.hidden = true; return; }
-      const matches = airports.filter(airport => `${airport.name} ${airport.city} ${airport.iata} ${airport.ident} ${airport.country}`.toLocaleLowerCase().includes(query)).slice(0, 10);
+      if (query.length < 2) { airportResults.hidden = true; return; }
+      const matches = searchableAirports().filter(airport => `${airport.name} ${airport.city} ${airport.iata} ${airport.ident} ${airport.country}`.toLocaleLowerCase().includes(query)).slice(0, 10);
       matches.forEach(airport => {
         const option = document.createElement('button'); option.type = 'button'; option.role = 'option';
         option.textContent = `${airport.name} (${airport.iata}) · ${airport.city || airport.country || 'City unavailable'}`;
@@ -222,6 +222,17 @@
       'toronto': [['YYZ','Toronto Pearson International Airport'],['YTZ','Billy Bishop Toronto City Airport']],
       'sydney': [['SYD','Sydney Airport'],['WOL','Shellharbour Airport']]
     };
+    function searchableAirports() {
+      const curated = Object.entries(cityAirports).flatMap(([city, choices]) => choices.map(([iata, name]) => ({
+        name, city: city.replace(/\b\w/g, letter => letter.toLocaleUpperCase()), country: '', iata, ident: iata
+      })));
+      const byCode = new Map();
+      [...airports, ...curated].forEach(airport => {
+        const code = (airport.iata || '').trim().toLocaleUpperCase();
+        if (code && !byCode.has(code)) byCode.set(code, { ...airport, iata: code, ident: airport.ident || code });
+      });
+      return [...byCode.values()];
+    }
     const sampleFlightFares = {
       'SLC-SFO':328,'SLC-OAK':356,
       'FLL-SFO':425,'FLL-OAK':442,'MIA-SFO':439,'MIA-OAK':456,
@@ -697,7 +708,9 @@
       document.querySelector('.destination h3').textContent = to.value;
       sampleTripMatches = normalizeCity(from.value) === 'salt lake city' && normalizeCity(to.value) === 'san francisco';
       renderAirportOptions();
-      document.getElementById('fuel-summary').textContent = sampleTripMatches ? 'Illustrative sample route estimates · not live routes' : 'Driving routes unavailable for this city pair; no route source is connected.';
+      document.getElementById('fuel-summary').textContent = sampleTripMatches
+        ? 'Illustrative sample route estimates · not live routes'
+        : 'Best-guess route distances and times are used where sample route data is unavailable; these are not live routes.';
       document.getElementById('form-feedback').textContent = 'Trip details updated. Airport choices are based on the built-in city directory.';
       renderFlightOptions();
       updateTripEstimate();

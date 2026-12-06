@@ -195,3 +195,45 @@
 
 **Summary of response:** Clarified that the previous entry was mistakenly added to `prompt-logs/Texastornado3.md`. Appended this correction prompt to the user's `prompt-logs/bobostrig.md` log.
 **Files changed:** prompt-logs/bobostrig.md
+
+## 2026-12-05 20:12 (local time)
+**Prompt:**
+> Don't forget to keep adding our conversation to my bobostrig.md file
+
+**Summary of response:** Confirmed the requested log destination. Plan Mode prevented appending at that time; this prompt is now backfilled in the current student's log.
+**Files changed:** prompt-logs/bobostrig.md
+
+## 2026-12-05 20:13 (local time)
+**Prompt:**
+> Instead of using an API we will just use pre determined rutes and locations. Are those predetermined rutes and locations already there?
+
+**Summary of response:** Inspected the app and explained that curated city-airport mappings and a limited sample route/fare table already existed, with a runtime airport-directory CSV and generic guesses for other routes. This prompt is now backfilled in the current student's log.
+**Files changed:** prompt-logs/bobostrig.md
+
+## 2026-12-05 20:15 (local time)
+**Prompt:**
+> I would like you to add the predetermined locations to the app. I want conversations with you in plan mode to go into bobostrig.md file. Go back and add the ones from a few minutes ago
+
+**Summary of response:** Planned to use the existing curated city list and asked whether generic route guesses should remain. The user chose the existing route-guess approach; this prompt is now backfilled in the current student's log.
+**Files changed:** prompt-logs/bobostrig.md
+
+## 2026-12-05 20:18 (local time)
+**Prompt:**
+> What is the runtime csv fetch? What are the unsupported locations? Where is the csv file?
+
+**Summary of response:** Explained that the page downloads OurAirports' CSV from GitHub at runtime, that the file is not stored in the repository, and that unmatched cities currently use an unverified airport placeholder. This prompt is now backfilled in the current student's log.
+**Files changed:** prompt-logs/bobostrig.md
+
+## 2026-12-05 20:20 (local time)
+**Prompt:**
+> Ok I want it to use the data there and make estimated guesses for the data it doesn't have
+
+**Summary of response:** Confirmed the CSV should remain the airport source and asked which missing data should receive estimates. The user selected route estimates and illustrative sample fares, without hotel price guesses; this prompt is now backfilled in the current student's log.
+**Files changed:** prompt-logs/bobostrig.md
+
+## 2026-12-05 20:31 (local time)
+**Prompt:**
+> Please implement the plan.
+
+**Summary of response:** Added curated airport entries to airport search as a fallback to the runtime CSV, aligned missing-route and fare labels and requirements with the chosen fixed estimates, and backfilled the recent conversation prompts. Browser validation passed for airport search, route and fare fallbacks, calculations, budgets, invalid inputs, and mobile layout.
+**Files changed:** index.html; spec.md; prompt-logs/bobostrig.md
