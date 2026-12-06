@@ -295,3 +295,49 @@
 
 **Summary of response:** Reviewed the step requirements and recorded browser checks. Explained that the feature is in place but remaining fuel edge cases and the full required specification validation should be run, and that changes remain uncommitted and unpushed after the prior rejected request.
 **Files changed:** prompt-logs/bobostrig.md
+
+## 2026-12-05 20:43 (local time; backfilled)
+**Prompt:**
+> Lets move on to step 4
+
+**Summary of response:** Reviewed existing hotel and budget calculations and planned selectable fictional hotel samples for the curated cities after discussing the desired price source. Recorded this prompt after Plan Mode ended.
+**Files changed:** prompt-logs/bobostrig.md
+
+## 2026-12-05 20:44 (local time; backfilled)
+**Prompt:**
+> Will this also reflect on the budget?
+
+**Summary of response:** Explained that the selected nightly rate and entered room count contribute to hotel cost and the budget comparison, with incomplete estimates remaining subtotals. Recorded this prompt after Plan Mode ended.
+**Files changed:** prompt-logs/bobostrig.md
+
+## 2026-12-05 20:46 (local time)
+**Prompt:**
+> Please implement the plan.
+
+**Summary of response:** Added two fictional selectable hotel rates for every curated city, connected their selection to hotel calculations and budget totals, and distinguished sample and user-entered rates. Updated the specification and checked hotel selection, destination changes, rate overrides, and budget cases in a browser.
+**Files changed:** index.html; spec.md; prompt-logs/bobostrig.md
+
+**Validation results:** San Francisco, 2 travelers, 4 nights, 2 rooms, $120 USD per room per night, $0 USD activities, 20 MPG, $4 USD per gallon, and $328 USD fare per traveler: expected and observed hotel $960 USD and group $1,624 USD, with $376 USD remaining from a $2,000 USD budget: PASS. Budgets of $1,624 USD, $1,600 USD, and $0 USD produced the expected exact, $24 USD over, and percentage-unavailable states: PASS. Editing the rate to $125 USD produced a $1,000 USD hotel cost and user-entered attribution: PASS. London showed both samples; its $180 USD sample produced a $1,440 USD hotel cost: PASS. Changing to an unlisted city cleared the sample and showed an incomplete subtotal: PASS. Full spec validation cases were not all rerun; unrelated cases remain unverified for this turn.
+
+## 2026-12-05 20:49 (local time; backfilled)
+**Prompt:**
+> I would like an option to plan the number of nights manually for the hotel but will also update automatically with the dates listed for the trip
+
+**Summary of response:** Planned an automatic date-based mode and a manual mode that retains the entered hotel nights when dates change. Logged after Plan Mode ended.
+**Files changed:** prompt-logs/bobostrig.md
+
+## 2026-12-05 20:50 (local time)
+**Prompt:**
+> Please implement the plan.
+
+**Summary of response:** Added automatic and manual hotel-night modes and connected the chosen nights to hotel costs and budget comparisons; updated the specification. Browser checks covered date changes, manual persistence, mode switching, invalid nights, missing nights, and invalid dates.
+**Files changed:** index.html; spec.md; prompt-logs/bobostrig.md
+
+**Validation results:** At $100 USD per room per night and 2 rooms, 4 automatic nights produced $800 USD hotel cost; changing to 6 nights produced $1,200 USD: PASS. Entering 3 manual nights produced $600 USD hotel cost and $736 USD remaining against a $2,000 USD budget, and stayed at 3 nights after date changes: PASS. Switching back to 7 automatic nights produced $1,400 USD hotel cost: PASS. Blank, 0, negative, fractional, and unsafe manual counts produced unavailable hotel cost and incomplete budgets: PASS. Invalid dates made automatic nights unavailable: PASS. Full specification validation was not rerun.
+
+## 2026-12-05 20:51 (local time)
+**Prompt:**
+> Anything else needed for step 4
+
+**Summary of response:** Compared the current sample hotel, hotel-night, trip total, and budget features with Step 4. Explained that focused checks passed but the complete specification validation remains outstanding, and that changes are uncommitted and unpushed.
+**Files changed:** prompt-logs/bobostrig.md

@@ -25,7 +25,7 @@
     .budget-progress[data-state="over"] .budget-fill{background:#d85b62}
     .budget-progress[data-state="incomplete"] .budget-fill{background:#e8ac48}
     .brand-mark{background:linear-gradient(145deg,#4e82ff,#6848e8);box-shadow:0 5px 12px #3768e844}.top-label{background:#fff}.eyebrow{color:#536fe0}.search{background:linear-gradient(110deg,#3476f6,#644fe8);box-shadow:0 8px 18px #436de833}.sample-tag{background:#fff0c7;color:#815713}.airport:nth-child(1){background:#f2f7ff}.airport:nth-child(2){background:#f7f3ff}.airport:nth-child(3){background:#effbff}.airport:nth-child(4){background:#f3f9ff}.badge{background:#e8f5ff;color:#2360bd}.cheapest{background:#edf8ff;border-color:#cde9ff}.destination{background:linear-gradient(105deg,#173c88e8,#375dc655),linear-gradient(135deg,#91c9ff 0%,#3f83d2 42%,#d5b9ff 43%,#678ded 70%,#2251a6)}.destination:before{background:#d4f8ff50}
-    .city-field{position:relative}.suggestions{position:absolute;z-index:5;top:calc(100% - 23px);left:0;right:0;padding:5px;background:white;border:1px solid #dce6f6;border-radius:11px;box-shadow:0 12px 28px #1e376a24;max-height:220px;overflow-y:auto}.suggestions[hidden]{display:none}.suggestions button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:9px 10px;border-radius:7px;color:var(--ink);font-size:13px}.suggestions button:hover,.suggestions button:focus{outline:0;background:#eef4ff;color:#2859c5}.choose-airport{margin-top:8px;border:1px solid #cbd9fb;background:#fff;color:#315ac0;border-radius:7px;padding:6px 9px;font-size:11px;font-weight:700}.choose-airport:hover{background:#edf3ff}
+    .field[hidden]{display:none}.city-field{position:relative}.suggestions{position:absolute;z-index:5;top:calc(100% - 23px);left:0;right:0;padding:5px;background:white;border:1px solid #dce6f6;border-radius:11px;box-shadow:0 12px 28px #1e376a24;max-height:220px;overflow-y:auto}.suggestions[hidden]{display:none}.suggestions button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:9px 10px;border-radius:7px;color:var(--ink);font-size:13px}.suggestions button:hover,.suggestions button:focus{outline:0;background:#eef4ff;color:#2859c5}.choose-airport{margin-top:8px;border:1px solid #cbd9fb;background:#fff;color:#315ac0;border-radius:7px;padding:6px 9px;font-size:11px;font-weight:700}.choose-airport:hover{background:#edf3ff}
     .multi-picker{position:relative}.field-label{font-weight:650;font-size:12px}.multi-trigger{height:43px;width:100%;text-align:left;border:1px solid #d6dfda;border-radius:9px;background:white;color:var(--ink);padding:0 12px}.multi-menu{position:absolute;z-index:6;top:calc(100% + 5px);left:0;right:0;padding:7px;background:white;border:1px solid #dce6f6;border-radius:11px;box-shadow:0 12px 28px #1e376a24}.multi-menu[hidden]{display:none}.multi-menu label{display:flex;align-items:center;gap:9px;padding:8px;border-radius:7px;font-size:13px;font-weight:500}.multi-menu label:hover{background:#eef4ff}.multi-menu input{accent-color:#3768e8}
     body{background:linear-gradient(rgba(241,246,255,.94),rgba(241,246,255,.94)),url('assets/airplane-sky.png') center top / cover fixed}
     .hero{margin:28px 0 24px;padding:42px 32px;min-height:230px;display:flex;flex-direction:column;justify-content:center;border:1px solid #dce6f6;border-radius:20px;background:linear-gradient(90deg,rgba(250,252,255,.97) 0%,rgba(250,252,255,.91) 36%,rgba(250,252,255,.18) 72%),url('assets/airplane-sky.png') center / cover;box-shadow:var(--shadow)}
@@ -51,6 +51,8 @@
           <div class="field"><label for="flex">Airport flexibility · miles</label><input id="flex" type="number" value="45" min="0" step="any" placeholder="Optional" aria-describedby="flex-error" aria-invalid="false"><small class="field-error" id="flex-error" aria-live="polite"></small></div>
           <div class="field"><label for="hotel-rate">Hotel rate · USD per room per night</label><input id="hotel-rate" type="number" min="0" step="any" placeholder="Optional" aria-describedby="hotel-rate-error hotel-nights-summary" aria-invalid="false"><small id="hotel-nights-summary">Trip length: 4 nights from your dates.</small><small class="field-error" id="hotel-rate-error" aria-live="polite"></small></div>
           <div class="field"><label for="hotel-rooms">Hotel rooms · rooms</label><input id="hotel-rooms" type="number" min="1" step="1" placeholder="Optional" aria-describedby="hotel-rooms-error" aria-invalid="false"><small>Enter a room count with a nightly rate to calculate hotel cost.</small><small class="field-error" id="hotel-rooms-error" aria-live="polite"></small></div>
+          <div class="field"><label for="hotel-nights-mode">Hotel nights · calculation</label><select id="hotel-nights-mode"><option value="automatic">Automatic from trip dates</option><option value="manual">Enter nights manually</option></select><small>Manual nights can differ from your trip length.</small></div>
+          <div class="field" id="manual-nights-field" hidden><label for="hotel-nights">Hotel stay · nights</label><input id="hotel-nights" type="number" min="1" step="1" inputmode="numeric" aria-describedby="hotel-nights-error" aria-invalid="false"><small class="field-error" id="hotel-nights-error" aria-live="polite"></small></div>
           <div class="field"><label for="activity-cost">Activities · USD per traveler</label><input id="activity-cost" type="number" min="0" step="any" placeholder="Optional" aria-describedby="activity-cost-error" aria-invalid="false"><small class="field-error" id="activity-cost-error" aria-live="polite"></small></div>
           <div class="field"><label for="fuel-mpg">Vehicle fuel economy · MPG</label><input id="fuel-mpg" type="number" value="25" min="0.01" step="any" required aria-describedby="fuel-mpg-error" aria-invalid="false"><small class="field-error" id="fuel-mpg-error" aria-live="polite"></small></div>
           <div class="field"><label for="gas-price">Gas price · USD per gallon</label><input id="gas-price" type="number" value="4" min="0" step="any" required aria-describedby="gas-price-error" aria-invalid="false"><small class="field-error" id="gas-price-error" aria-live="polite"></small></div>
@@ -106,7 +108,7 @@
           <div class="budget" id="budget-display">Group budget: $1,800 USD · budget comparison incomplete.</div>
         </article>
       </div>
-      <div class="extras"><article class="card panel"><h3>Hotel suggestions</h3><p class="sub">Near your destination · sample listings</p><div class="suggestion"><span><strong>Harbor House Hotel</strong><small>Embarcadero · sample listing · 4 nights</small></span><strong>Unavailable</strong></div><div class="suggestion"><span><strong>Juniper Union Square</strong><small>Union Square · sample listing · 4 nights</small></span><strong>Unavailable</strong></div><p class="sub">Prices and per-room/per-person basis unavailable.</p></article>
+      <div class="extras"><article class="card panel"><h3>Hotel suggestions</h3><p class="sub">Fictional sample listings and rates · not live prices or available rooms</p><div id="hotel-suggestions"></div><p class="sub">Select a sample rate, then enter the number of rooms above. Rates are per room per night.</p></article>
         <article class="card panel"><h3>Activity ideas</h3><p class="sub" id="activity-summary">Based on Food &amp; dining, Museums, and Outdoors &amp; waterfront</p><div id="activity-suggestions"><div class="suggestion"><span><strong>Ferry Building Marketplace</strong><small>Embarcadero · food</small></span><strong>Cost unavailable</strong></div><div class="suggestion"><span><strong>San Francisco Museum of Modern Art</strong><small>Downtown · museum</small></span><strong>Cost unavailable</strong></div><div class="suggestion"><span><strong>Waterfront walk</strong><small>Embarcadero · outdoors</small></span><strong>Cost unavailable</strong></div></div></article></div>
       <article class="card destination"><div><div class="eyebrow">Your destination</div><h3>San Francisco</h3><p>Bay views, neighborhood finds, and time to explore.</p></div></article>
     </section>
@@ -226,6 +228,37 @@
       'toronto': [['YYZ','Toronto Pearson International Airport'],['YTZ','Billy Bishop Toronto City Airport']],
       'sydney': [['SYD','Sydney Airport'],['WOL','Shellharbour Airport']]
     };
+    let selectedSampleHotel = null;
+    function renderHotelSuggestions() {
+      const city = document.getElementById('to').value.trim().replace(/,\s*[A-Z]{2}$/, '');
+      const key = normalizeCity(city);
+      const list = document.getElementById('hotel-suggestions');
+      if (selectedSampleHotel && selectedSampleHotel.city !== key) {
+        selectedSampleHotel = null;
+        document.getElementById('hotel-rate').value = '';
+      }
+      list.replaceChildren();
+      if (!Object.prototype.hasOwnProperty.call(cityAirports, key)) {
+        const message = document.createElement('p'); message.className = 'sub';
+        message.textContent = 'No sample hotels are available for this destination. Enter your own hotel rate above.';
+        list.append(message); return;
+      }
+      [120, 180].forEach((rate, index) => {
+        const name = `${city} Sample ${index === 0 ? 'Inn' : 'Hotel'}`;
+        const row = document.createElement('div'); row.className = 'suggestion';
+        const detail = document.createElement('span');
+        const title = document.createElement('strong'); title.textContent = name;
+        const info = document.createElement('small'); info.textContent = `${city} · fictional sample · ${formatUSD(rate)} per room per night`;
+        const button = document.createElement('button'); button.type = 'button'; button.className = 'choose-airport';
+        button.textContent = selectedSampleHotel?.city === key && selectedSampleHotel.rate === rate ? 'Selected sample' : 'Choose sample rate';
+        button.addEventListener('click', () => {
+          selectedSampleHotel = { city: key, name, rate };
+          document.getElementById('hotel-rate').value = String(rate);
+          setFieldError('hotel-rate', ''); renderHotelSuggestions(); updateTripEstimate();
+        });
+        detail.append(title, info); row.append(detail, button); list.append(row);
+      });
+    }
     function searchableAirports() {
       const curated = Object.entries(cityAirports).flatMap(([city, choices]) => choices.map(([iata, name]) => ({
         name, city: city.replace(/\b\w/g, letter => letter.toLocaleUpperCase()), country: '', iata, ident: iata
@@ -374,20 +407,24 @@
       const endDay = parseDateValue(document.getElementById('return').value);
       const hotelRate = readNumericInput('hotel-rate');
       const hotelRooms = readNumericInput('hotel-rooms');
+      const manualNights = readNumericInput('hotel-nights');
+      const manualMode = document.getElementById('hotel-nights-mode').value === 'manual';
+      const dateNights = startDay != null && endDay != null && endDay > startDay ? (endDay - startDay) / 86400000 : null;
+      const hotelNights = manualMode ? (Number.isSafeInteger(manualNights) && manualNights > 0 ? manualNights : null) : dateNights;
       const activityRate = readNumericInput('activity-cost');
       const mpg = readNumericInput('fuel-mpg');
       const gasPrice = readNumericInput('gas-price');
       const enteredBudget = readNumericInput('budget');
       tripState = {
         departureCity, destinationCity, departureAirport: selectedAirports.departure, arrivalAirport: selectedAirports.arrival,
-        startDay, endDay, nights: startDay != null && endDay != null && endDay > startDay ? (endDay - startDay) / 86400000 : null,
+        startDay, endDay, nights: hotelNights,
         travelerCount, travelerCountValid: Number.isSafeInteger(travelerCount) && travelerCount > 0 && !travelerInput.validity.badInput,
         hotelRate, hotelRooms, activityRate, mpg, gasPrice,
         budget: enteredBudget != null && enteredBudget >= 0 ? enteredBudget : null
       };
       document.getElementById('hotel-nights-summary').textContent = tripState.nights == null
-        ? 'Hotel nights are unavailable until valid departure and return dates are entered.'
-        : `Trip dates calculate to ${tripState.nights} hotel ${tripState.nights === 1 ? 'night' : 'nights'}.`;
+        ? (manualMode ? 'Enter a positive whole number of hotel nights.' : 'Hotel nights are unavailable until valid departure and return dates are entered.')
+        : `${manualMode ? 'Manual hotel stay' : 'Hotel stay from trip dates'}: ${tripState.nights} ${tripState.nights === 1 ? 'night' : 'nights'}.`;
 
       const departure = routeForAirport('departure', departureCity, tripState.departureAirport);
       const arrival = routeForAirport('arrival', destinationCity, tripState.arrivalAirport);
@@ -463,7 +500,7 @@
       document.getElementById('hotel-cost-line').textContent = hotelCost == null ? 'Unavailable' : formatUSD(hotelCost);
       document.getElementById('hotel-cost-label').textContent = tripState.hotelRate != null && tripState.hotelRate >= 0 && hotelRoomsValid && tripState.nights != null
         ? `Hotel · ${formatUSD(tripState.hotelRate)} per room per night × ${tripState.hotelRooms} ${tripState.hotelRooms === 1 ? 'room' : 'rooms'} × ${tripState.nights} ${tripState.nights === 1 ? 'night' : 'nights'}`
-        : 'Hotel · user-entered room rate, rooms, and valid trip dates required';
+        : 'Hotel · room rate, rooms, and valid hotel nights required';
       document.getElementById('activity-cost-line').textContent = activityCost == null ? 'Unavailable' : formatUSD(activityCost);
       document.getElementById('activity-cost-label').textContent = tripState.activityRate != null && tripState.activityRate >= 0
         ? `Activities · ${formatUSD(tripState.activityRate)} per traveler × ${tripState.travelerCountValid ? `${tripState.travelerCount} ${tripState.travelerCount === 1 ? 'traveler' : 'travelers'}` : 'valid traveler count required'}`
@@ -486,7 +523,8 @@
         : 'Unavailable';
       document.getElementById('traveler-total-basis').textContent = complete ? 'Group total ÷ traveler count' : 'Available subtotal ÷ traveler count · incomplete';
       document.getElementById('flight-cost-source').textContent = fareIsGuess ? 'Best-guess sample · not live' : 'Sample fare · not live';
-      document.getElementById('hotel-cost-source').textContent = hotelCost == null ? 'User-entered assumption · incomplete' : 'User-entered assumption';
+      const hotelSource = selectedSampleHotel ? `Fictional sample · ${selectedSampleHotel.name}` : 'User-entered assumption';
+      document.getElementById('hotel-cost-source').textContent = hotelCost == null ? `${hotelSource} · incomplete` : hotelSource;
       document.getElementById('activity-cost-source').textContent = activityCost == null ? 'User-entered assumption · incomplete' : 'User-entered assumption';
       document.getElementById('fuel-cost-source').textContent = hasFuelAssumptions
         ? `User assumptions: ${tripState.mpg} MPG · ${formatUSD(tripState.gasPrice)} per gallon`
@@ -497,7 +535,7 @@
       updateExpenseBar('fuel', fuelCost, availableSubtotal);
 
       document.getElementById('budget-note').textContent = complete
-        ? `Complete manual estimate · sample flight fares and user-entered assumptions; not a quote or confirmed price.${fareIsGuess || usesGuess ? ' Includes best-guess values.' : ''}`
+        ? `Complete estimate · sample flight fares, ${selectedSampleHotel ? 'fictional sample hotel rate, and ' : ''}user-entered assumptions; not a quote or confirmed price.${fareIsGuess || usesGuess ? ' Includes best-guess values.' : ''}`
         : `Incomplete estimate · ${missingParts.join(', ') || 'required inputs'} unavailable. Available subtotal: ${availableSubtotalText}.${fareIsGuess || usesGuess ? ' Includes best-guess values.' : ''}${!allRoutesKnown && partialFuelCost != null ? ' Partial fuel is excluded from the subtotal.' : ''}`;
       updateBudgetProgress(complete, hasSubtotal, availableSubtotal);
     }
@@ -578,6 +616,7 @@
       const value = readNumericInput(id);
       if (id === 'hotel-rate') return empty ? '' : input.validity.badInput || value == null || value < 0 ? 'Enter a non-negative hotel rate in USD, or leave it empty.' : '';
       if (id === 'hotel-rooms') return empty ? '' : input.validity.badInput || value == null || !Number.isSafeInteger(value) || value < 1 ? 'Enter a positive whole number of rooms, or leave it empty.' : '';
+      if (id === 'hotel-nights') return document.getElementById('hotel-nights-mode').value !== 'manual' ? '' : empty || input.validity.badInput || !Number.isSafeInteger(value) || value < 1 ? 'Enter a positive whole number of hotel nights.' : '';
       if (id === 'activity-cost') return empty ? '' : input.validity.badInput || value == null || value < 0 ? 'Enter a non-negative activity cost in USD, or leave it empty.' : '';
       if (id === 'fuel-mpg') return empty || input.validity.badInput || value == null || value < 0.01 ? 'Enter a fuel economy of at least 0.01 MPG.' : '';
       if (id === 'gas-price') return empty || input.validity.badInput || value == null || value < 0 ? 'Enter a non-negative gas price in USD per gallon.' : '';
@@ -585,7 +624,7 @@
     }
     function validateTripForm() {
       const feedback = document.getElementById('form-feedback');
-      const ids = ['from', 'to', 'depart', 'return', 'travelers', 'budget', 'flex', 'hotel-rate', 'hotel-rooms', 'activity-cost', 'fuel-mpg', 'gas-price'];
+      const ids = ['from', 'to', 'depart', 'return', 'travelers', 'budget', 'flex', 'hotel-rate', 'hotel-rooms', 'hotel-nights', 'activity-cost', 'fuel-mpg', 'gas-price'];
       ids.forEach(id => setFieldError(id, ''));
       let valid = true;
       let firstInvalid = null;
@@ -629,7 +668,7 @@
       if (flexibility.validity.badInput || (flexibilityValue !== '' && (!Number.isFinite(Number(flexibilityValue)) || Number(flexibilityValue) < 0))) {
         reject('flex', 'Enter a non-negative distance in miles, or leave this optional field empty.');
       }
-      ['hotel-rate', 'hotel-rooms', 'activity-cost', 'fuel-mpg', 'gas-price'].forEach(id => {
+      ['hotel-rate', 'hotel-rooms', 'hotel-nights', 'activity-cost', 'fuel-mpg', 'gas-price'].forEach(id => {
         const message = costInputError(id);
         if (message) reject(id, message);
       });
@@ -676,12 +715,20 @@
         ? ''
         : 'Enter a non-negative distance in miles, or leave this optional field empty.');
     });
-    ['hotel-rate', 'hotel-rooms', 'activity-cost', 'fuel-mpg', 'gas-price'].forEach(id => {
+    ['hotel-rate', 'hotel-rooms', 'hotel-nights', 'activity-cost', 'fuel-mpg', 'gas-price'].forEach(id => {
       document.getElementById(id).addEventListener('input', () => {
+        if (id === 'hotel-rate') { selectedSampleHotel = null; renderHotelSuggestions(); }
         setFieldError(id, costInputError(id));
         updateTripEstimate();
       });
     });
+    document.getElementById('hotel-nights-mode').addEventListener('change', () => {
+      const manual = document.getElementById('hotel-nights-mode').value === 'manual';
+      document.getElementById('manual-nights-field').hidden = !manual;
+      setFieldError('hotel-nights', manual ? costInputError('hotel-nights') : '');
+      updateTripEstimate();
+    });
+    document.getElementById('to').addEventListener('input', () => { renderHotelSuggestions(); updateTripEstimate(); });
     ['from', 'to'].forEach(id => document.getElementById(id).addEventListener('input', () => setFieldError(id, '')));
     ['depart', 'return'].forEach(id => document.getElementById(id).addEventListener('input', () => {
       setFieldError(id, '');
@@ -752,6 +799,7 @@
       if (!interestMenu.parentElement.contains(event.target)) { interestMenu.hidden = true; interestTrigger.setAttribute('aria-expanded','false'); }
     });
     renderActivitySuggestions();
+    renderHotelSuggestions();
     renderAirportOptions();
   </script>
 </body>
