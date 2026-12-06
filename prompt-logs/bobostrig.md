@@ -188,3 +188,10 @@
 
 **Summary of response:** Replaced only the Calculations and rules section with the approved trip validation, airport and flight selection, fuel estimate, trip cost, budget comparison, and unavailable-data rules. Validated the section and left changes uncommitted and unpushed for the user.
 **Files changed:** spec.md; prompt-logs/bobostrig.md
+
+## 2026-12-05 20:11 (local time)
+**Prompt:**
+> Which prompt log did you add it to? mine is the bobostrig.md
+
+**Summary of response:** Clarified that the previous entry was mistakenly added to `prompt-logs/Texastornado3.md`. Appended this correction prompt to the user's `prompt-logs/bobostrig.md` log.
+**Files changed:** prompt-logs/bobostrig.md
