@@ -32,6 +32,7 @@
     .hero .intro{max-width:430px}
     @media(max-width:760px){.shell{padding:0 16px}.topbar{height:64px}.hero{margin:20px 0;padding:26px 20px;min-height:220px;background-position:center,68% center}.form-card{padding:18px}.form-grid{grid-template-columns:1fr 1fr}.grid,.extras{grid-template-columns:1fr}.results-title{align-items:start;flex-direction:column;gap:8px}.form-bottom{align-items:stretch;flex-direction:column}.search{width:100%}}
     @media(max-width:430px){.form-grid,.airport-pair{grid-template-columns:1fr}.top-label{font-size:10px}.panel{padding:16px}.flight{grid-template-columns:1fr auto}.flight .badge{grid-column:1/-1;justify-self:start}.legs{font-size:11px}.legs th{font-size:9px}.cost-summary{grid-template-columns:1fr 1fr}.suggestion strong{white-space:normal}}
+    @media(max-width:430px){.hero{background-image:linear-gradient(90deg,rgba(250,252,255,.97),rgba(250,252,255,.78) 70%,rgba(250,252,255,.4)),url('assets/airplane-sky.png')}.section-head{flex-wrap:wrap;justify-content:flex-start;gap:8px}.section-head h2{white-space:nowrap}.legs,.legs tbody,.legs tr,.legs td{display:block;width:100%}.legs thead{display:none}.legs tr{padding:10px 0;border-top:1px solid #edf1ee}.legs td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.legs td:first-child{display:block;text-align:left;font-weight:700;padding-bottom:6px}.legs td:nth-child(2)::before{content:'Distance';color:var(--muted)}.legs td:nth-child(3)::before{content:'Driving time';color:var(--muted)}.legs td:nth-child(4)::before{content:'Fuel estimate';color:var(--muted)}.cost-summary{grid-template-columns:1fr}.suggestion{flex-wrap:wrap}.field input,.field select,.multi-trigger{font-size:16px}}
   </style>
 </head>
 <body>
@@ -285,19 +286,27 @@
       const listed = airports.filter(item => normalizeCity(item.city || '') === key).slice(0,2);
       return listed.length ? listed : (key.length >= 3 ? [{ iata: 'GUESS', name: `Nearest airport near ${city.trim()} · best guess`, city: city.trim(), isGuess: true }] : []);
     }
+    function departureOptions(city) {
+      const options = airportsForCity(city);
+      const input = document.getElementById('flex');
+      const limit = readNumericInput('flex');
+      if (!input.value.trim() || limit == null || limit < 0) return options;
+      return options.filter((airport, index) => {
+        if (index === 0) return true;
+        const route = routeForAirport('departure', city, airport.iata);
+        return route && Number.isFinite(route.miles) && route.miles <= limit;
+      });
+    }
     function renderFlightOptions() {
       const fromCity = document.getElementById('from').value;
       const toCity = document.getElementById('to').value;
-      const departures = airportsForCity(fromCity); const arrivals = airportsForCity(toCity);
-      const selectedDeparture = departures.find(item => item.iata === selectedAirports.departure) || departures[0];
-      const selectedArrival = arrivals.find(item => item.iata === selectedAirports.arrival) || arrivals[0];
-      const pairs = [];
-      if (selectedDeparture && arrivals.length) arrivals.forEach(item => pairs.push([selectedDeparture,item]));
-      if (departures.length > 1 && selectedArrival) pairs.push([departures.find(item => item.iata !== selectedDeparture?.iata),selectedArrival]);
+      const departures = departureOptions(fromCity); const arrivals = airportsForCity(toCity);
+      const pairs = departures.flatMap(departure => arrivals.map(arrival => [departure, arrival]));
       const uniquePairs = [...new Map(pairs.filter(pair => pair[0] && pair[1]).map(pair => [`${pair[0].iata}-${pair[1].iata}`,pair])).values()];
       const priced = uniquePairs.map(([from,to]) => {
         const knownFare = sampleFlightFares[`${from.iata}-${to.iata}`];
-        return {from,to,fare:knownFare ?? 450,isGuess:knownFare == null};
+        const validFare = Number.isFinite(knownFare) && knownFare >= 0;
+        return {from,to,fare:validFare ? knownFare : 450,isGuess:!validFare};
       });
       const validFares = priced.map(item => item.fare).filter(value => value != null);
       const lowest = validFares.length ? Math.min(...validFares) : null;
@@ -329,7 +338,7 @@
       sampleTripMatches = normalizeCity(fromCity) === 'salt lake city' && normalizeCity(toCity) === 'san francisco';
       const pair = document.querySelector('.airport-pair');
       const render = (city, kind) => {
-        const options = airportsForCity(city);
+        const options = kind === 'departure' ? departureOptions(city) : airportsForCity(city);
         if (!options.length) {
           const empty = document.createElement('div'); empty.className = 'airport';
           empty.textContent = city.trim() ? `No local airport choices found for ${city}. Try the global airport directory search.` : 'Enter a city to see nearby airport choices.';
@@ -341,13 +350,13 @@
           const name = document.createElement('strong'); name.textContent = airport.name;
           const route = routeForAirport(kind, city, airport.iata);
           const detail = document.createElement('p'); detail.textContent = airport.isGuess ? 'Best-guess airport placeholder · not verified' : route ? `${route.isGuess ? 'Best guess: ' : 'Sample: '}${route.miles} miles · ${route.minutes} minutes` : 'Driving distance unavailable';
-          const choose = document.createElement('button'); choose.className='choose-airport'; choose.type='button'; choose.dataset.kind=kind; choose.dataset.code=airport.iata; choose.textContent = selectedAirports[kind] === airport.iata ? 'Selected' : `Choose ${kind}`;
           if (index === 0 && !options.some(option => option.iata === selectedAirports[kind])) selectedAirports[kind] = airport.iata;
+          const choose = document.createElement('button'); choose.className='choose-airport'; choose.type='button'; choose.dataset.kind=kind; choose.dataset.code=airport.iata; choose.textContent = selectedAirports[kind] === airport.iata ? 'Selected' : `Choose ${kind}`;
           card.append(code,name,detail,choose); return card;
         });
       };
       pair.replaceChildren(...render(fromCity,'departure'),...render(toCity,'arrival'));
-      document.getElementById('airport-summary').textContent = 'Airport choices update from the built-in city directory; distances are unavailable outside labeled sample routes.';
+      document.getElementById('airport-summary').textContent = 'Airport choices use the city directory and labeled route estimates. Additional departure airports respect the flexibility limit.';
       renderFlightOptions();
       updateTripEstimate();
       document.getElementById('fuel-summary').textContent = sampleTripMatches ? 'Illustrative sample routes · fuel estimate uses labeled assumptions' : 'Unlisted routes use clearly labeled best guesses.';
@@ -464,7 +473,7 @@
       document.getElementById('fuel-assumption-summary').textContent = `User assumptions: gas price ${gasAssumption} · vehicle fuel economy ${mpgAssumption}.`;
 
       const fareKey = `${tripState.departureAirport}-${tripState.arrivalAirport}`;
-      const fareHasAirportPair = airportsForCity(departureCity).some(item => item.iata === tripState.departureAirport) && airportsForCity(destinationCity).some(item => item.iata === tripState.arrivalAirport);
+      const fareHasAirportPair = departureOptions(departureCity).some(item => item.iata === tripState.departureAirport) && airportsForCity(destinationCity).some(item => item.iata === tripState.arrivalAirport);
       const hasSavedFare = Object.prototype.hasOwnProperty.call(sampleFlightFares, fareKey);
       const savedFare = hasSavedFare && Number.isFinite(sampleFlightFares[fareKey]) && sampleFlightFares[fareKey] >= 0 ? sampleFlightFares[fareKey] : null;
       const sampleFare = !fareHasAirportPair ? null : savedFare == null ? 450 : savedFare;
@@ -714,6 +723,7 @@
       setFieldError('flex', !input.value.trim() && !input.validity.badInput || !input.validity.badInput && Number.isFinite(miles) && miles >= 0
         ? ''
         : 'Enter a non-negative distance in miles, or leave this optional field empty.');
+      renderAirportOptions();
     });
     ['hotel-rate', 'hotel-rooms', 'hotel-nights', 'activity-cost', 'fuel-mpg', 'gas-price'].forEach(id => {
       document.getElementById(id).addEventListener('input', () => {
@@ -737,7 +747,7 @@
       updateTravelerSummary();
     }));
     document.addEventListener('click', event => {
-      const button = event.target.closest('.choose-airport');
+      const button = event.target.closest('.choose-airport[data-kind]');
       if (button) {
         selectedAirports[button.dataset.kind] = button.dataset.code;
         sampleTripMatches = normalizeCity(document.getElementById('from').value) === 'salt lake city' && normalizeCity(document.getElementById('to').value) === 'san francisco';

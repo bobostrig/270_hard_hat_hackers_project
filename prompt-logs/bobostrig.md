@@ -341,3 +341,55 @@
 
 **Summary of response:** Compared the current sample hotel, hotel-night, trip total, and budget features with Step 4. Explained that focused checks passed but the complete specification validation remains outstanding, and that changes are uncommitted and unpushed.
 **Files changed:** prompt-logs/bobostrig.md
+
+## 2026-12-05 20:52 (local time; backfilled)
+**Prompt:**
+> Lets do step 5
+
+**Summary of response:** Planned full end-to-end validation and review without publication. Logged after Plan Mode ended.
+**Files changed:** prompt-logs/bobostrig.md
+
+## 2026-12-05 20:53 (local time; backfilled)
+**Prompt:**
+> I want you to do like the plan says but I want to also want you to check the mobil version and make sure it isn't too bunched up on mobil and easily readable
+
+**Summary of response:** Added mobile readability and narrow-screen layout checks to the validation plan. Logged after Plan Mode ended.
+**Files changed:** prompt-logs/bobostrig.md
+
+## 2026-12-05 20:54 (local time; backfilled)
+**Prompt:**
+> I want you to also check each of the options on the page putting a number in for everything and running the validation.
+
+**Summary of response:** Expanded the plan to exercise every numeric field, option, invalid input, and calculation. Logged after Plan Mode ended.
+**Files changed:** prompt-logs/bobostrig.md
+
+## 2026-12-05 20:57 (local time)
+**Prompt:**
+> Please implement the plan.
+
+**Summary of response:** Ran desktop and mobile browser validation across trip fields, costs, sample results, preferences, airport flexibility, malformed input, and unavailable data. Fixed departure flexibility filtering, malformed sample fares, missing airport-pair comparisons, hotel-button event handling, route descriptions, and narrow-screen spacing and table layout; left changes for review.
+**Files changed:** index.html; prompt-logs/bobostrig.md
+
+**Validation results (inputs; expected; observed; result):**
+
+- Salt Lake City to San Francisco, May 14–18, 2027, 2 travelers, $125 USD per room per night, 2 rooms, $35 USD activity per traveler, 20 MPG, $5 USD per gallon, $2,000 USD budget: expected flight $656 USD, hotel $1,000 USD, activity $70 USD, fuel $10 USD, total $1,736 USD and $264 USD remaining; observed those amounts; PASS.
+- Omitted traveler count: expected default 1 traveler; observed 1 traveler; PASS. Missing locations or dates, equal or reversed dates, and traveler counts of 0, -1, 1.5, or an unsafe integer: expected rejection; observed inline errors; PASS. Malformed date parser inputs 2027-02-30, 2027-13-01, and not-a-date returned unavailable; PASS.
+- Negative budget, flexibility, hotel rate, room count, activity cost and gas price; zero or fractional rooms; 0 or 0.001 MPG; and malformed numeric inputs typed as a lone minus sign for each numeric field: expected rejection; observed inline errors; PASS. Manual hotel nights blank, 0, -1, or 1.5: expected incomplete and invalid; observed unavailable hotel and errors; PASS.
+- Salt Lake City departure flexibility of 45 miles and 60 miles: expected PVU excluded and included respectively; observed those choices; PASS. Four departure/arrival pairs at 60 miles: expected four sample comparisons; observed four; PASS.
+- Two matching $356 USD sample fares: expected both identified as lowest; observed both badges; PASS. Malformed sample fare: expected labeled $450 USD fallback; observed fallback without NaN; PASS. Changing activity costs: expected cheapest flight unchanged; observed unchanged; PASS.
+- Missing gas price and missing departure route: expected unavailable fuel or labeled partial fuel excluded from the subtotal; observed both; PASS. $0 USD gas price: expected $0 USD fuel; observed $0 USD; PASS.
+- $1,736 USD exact, $1,700 USD over, and $0 USD budgets: expected $0 USD remaining, $36 USD over, and unavailable percentage; observed those states; PASS. Blank hotel or missing rooms: expected incomplete subtotal; observed incomplete comparison; PASS. Explicit $0 USD hotel, activity, and gas: expected known zero costs; observed complete known components; PASS.
+- Automatic and manual hotel nights: expected manual 3 nights to persist when dates changed and automatic mode to follow dates; observed 3 and 6 nights respectively; PASS. Both sample hotel choices and user-entered rate, London and Tokyo samples, and an unlisted destination: expected selectable labeled samples and unavailable unlisted hotels; observed those states; PASS.
+- Airport directory unavailable or populated with an injected test row: expected curated London search to work and code TST to find the injected airport; observed Heathrow and Test Airport; PASS. Blank/all activity interests and each hotel preference: expected controls to respond without blocking; observed expected selections; PASS.
+- Desktop 1440 CSS pixels and mobile 375 and 320 CSS pixels: expected no horizontal page overflow and stacked driving legs on narrow screens; observed widths fit and leg rows stacked; PASS. Visually inspected the 320 CSS pixel view and adjusted the heading and image overlay. No JavaScript exceptions were observed. `git diff --check` passed.
+
+**Limits:** Directory failure was simulated by emptying its loaded rows, and malformed fares were injected into the sample table; live provider responses and all possible stale or malformed CSV shapes were not independently tested. The visual review inspected the mobile viewport, not every browser or device. This was a sample-data validation, not a live-price release.
+
+## 2026-12-05 20:58 (local time)
+**Prompt:**
+> Did you do all the checks for mobile too? Did you make sure the calculations work for mobile?
+
+**Summary of response:** Clarified that the previous full validation was not repeated at both mobile widths. Rechecked representative flight, hotel, activity, fuel, per-traveler and group calculations, manual nights, incomplete estimates, zero budget, and page overflow at 320 and 375 CSS pixels.
+**Files changed:** prompt-logs/bobostrig.md
+
+**Validation results:** At both 320 and 375 CSS pixels, 2 travelers, 4 nights, 2 rooms at $125 USD per night, $35 USD activities per traveler, 20 MPG and $5 USD per gallon yielded $656 USD flight, $1,000 USD hotel, $70 USD activities, $10 USD fuel, $1,736 USD group total, $868 USD per traveler, and $264 USD remaining from a $2,000 USD budget: PASS. Manual 3 nights yielded $750 USD hotel and $1,486 USD total: PASS. Invalid hotel nights, blank hotel rate, and $0 USD budget showed the appropriate incomplete or unavailable-percentage states: PASS. Both widths had no horizontal page overflow: PASS. These browser-emulated checks did not rerun every individual validation case on a physical mobile device.
