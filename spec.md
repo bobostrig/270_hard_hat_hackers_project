@@ -90,3 +90,38 @@ Build the app in five stages. Walk through the app as a traveler at each stage a
 5. **End-to-end validation and release:** Walk through the complete trip on desktop and mobile, including US and international airport searches. Test unavailable providers, unsupported routes, stale or malformed results, and number labels. Confirm every production flight and hotel price is attributed to its provider with retrieval time and pricing basis. Do not claim guaranteed prices or a market-wide cheapest fare.
 
 For production prices, use only authorized travel-data providers. Google Flights is a consumer search product, and Google's Hotel Prices APIs are partner tools for providing hotel prices to Google; neither is assumed to be a general-purpose price feed for this app. Do not scrape Google or other provider websites. Do not claim configured sample fares, generic fare fallbacks, or fictional sample hotel rates are live prices, quotes, or confirmed prices. Never expose secret provider credentials in the static page. If no authorized provider supports safe browser access, keep live flight and hotel prices unavailable and use only clearly labeled illustrative estimates and user-entered assumptions. Airport-directory coverage is separate from price coverage: an airport may be searchable even when no provider returns a price for it.
+
+## Current implementation status
+
+This status records the delivered front-end behavior without removing the production-provider or release requirements above.
+
+| Area | Status | Implementation and remaining limitation |
+|---|---|---|
+| Trip form, input validation, and manual cost calculator | **Implemented** | Required trip inputs, one-traveler default, whole-number counts, UTC-based date duration, optional cost assumptions, automatic/manual hotel nights, complete totals, incomplete subtotals, and budget boundaries are implemented and covered by the browser suite. No booking or persistent itinerary storage is provided. |
+| Airport directory and flexibility | **Partial** | OurAirports CSV search and a curated city-to-airport list are available, with selectable options and a departure-flexibility filter. The list is not guaranteed to contain the two geographically closest airports; the directory depends on a network request. |
+| Flight comparison | **Partial** | Configured sample fares and a labeled **$450 USD** fallback estimate are compared among displayed airport pairs. No live fare provider, retrieval time, confirmed quote, or market-wide cheapest result is available. |
+| Driving and fuel estimates | **Partial** | Fuel arithmetic and assumptions are implemented. Route distances and times come from configured examples or explicitly labeled generic best guesses; they are not live routing data. |
+| Hotel suggestions and cost | **Partial** | Fictional sample hotel rates and user-entered hotel assumptions, rooms, and night counts feed the calculator. No real hotel inventory, occupancy, or live hotel price is supplied. |
+| Activity suggestions | **Implemented for catalog destinations** | The static activity catalog supports **25 destinations**, interest filtering, descriptions, and attraction/official-site links. Unsupported destinations receive no unrelated recommendations and instead get destination-specific search links. Admissions, hours, and availability are not supplied. |
+| Responsive display | **Implemented and browser-checked** | The validation runner checks narrow viewports at **320 CSS pixels** and **375 CSS pixels** with no horizontal document overflow. |
+| Authorized live providers and production readiness | **Unavailable / incomplete** | No authorized live flight, hotel, gas-price, or routing provider is connected. Provider feasibility and credential-safe integration remain unresolved; the app must continue to label static values as samples and assumptions. |
+| GitHub Pages deployment | **Not verified** | The expected project-site URL returned HTTP 404 when checked on **December 6, 2026**. Configure Pages and verify the resulting deployment manually before reporting a deployed URL. |
+
+## Validation evidence map
+
+The repeatable browser runner is [tests/validation.html](tests/validation.html), with its test logic in [tests/validation.js](tests/validation.js). It drives the actual application inputs and reads the rendered application outputs; its expected calculation values are independently derived in [VALIDATION.md](VALIDATION.md). Case identifiers below refer to that report.
+
+| Existing validation-plan area | Executed cases |
+|---|---|
+| Valid trip and default traveler count | T01–T02 |
+| Required fields, traveler counts, invalid date ordering, and date boundaries | T03–T16, T37 |
+| Airport selection, flexibility, directory search, and unavailable airport placeholders | T21–T22, T60–T64, T87–T89 |
+| Sample flight calculations and lowest displayed sample fare | T38–T40, T60–T61, T65, T89 |
+| Fuel assumptions, validation, route changes, and shared-fuel handling | T30–T34, T41–T43, T51, T60–T61, T89 |
+| Hotel/activity calculations, automatic/manual nights, and incomplete components | T23–T29, T35–T36, T44–T50, T58–T59, T71–T73, T78–T80 |
+| Budget boundaries and incomplete comparisons | T17–T19, T50–T59 |
+| Destination recommendations, interests, hotel attribution, and unsupported destinations | T66–T74, T81–T86, T90 |
+| Responsive display and JavaScript runtime errors | T75–T77 |
+| Malformed numeric values typed into native number fields | Supplementary browser cases M01–M08 in [VALIDATION.md](VALIDATION.md) |
+
+The automated suite does not establish live fare accuracy, hotel availability, external link availability, measured route accuracy, or a market-wide cheapest flight. Those provider-dependent checks remain unavailable and must not be reported as passed.

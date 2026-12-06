@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waypoint validation runner</title>
+  <style>
+    body{margin:0;padding:24px;background:#f2f6ff;color:#172a53;font:14px/1.5 system-ui,sans-serif}
+    main{max-width:1100px;margin:auto}.summary{position:sticky;top:0;padding:12px;background:#fff;border:1px solid #dce6f6;border-radius:10px;font-weight:700}
+    table{width:100%;margin-top:16px;border-collapse:collapse;background:#fff}th,td{padding:8px;border:1px solid #dce6f6;text-align:left;vertical-align:top}
+    th{position:sticky;top:48px;background:#eef3ff}.pass{color:#176047}.fail{color:#b42318}
+    iframe{display:block;width:100%;height:800px;margin-top:24px;border:1px solid #dce6f6;background:#fff}
+    .note{color:#637292}.case-id{white-space:nowrap;font-weight:700}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Waypoint validation runner</h1>
+    <p class="note">This dependency-free suite drives the actual application form and reads its rendered outputs. It uses the app's built-in sample data; the airport-directory fetch is not needed for calculation cases.</p>
+    <div class="summary" id="summary" role="status">Waiting for the application frame…</div>
+    <table>
+      <thead><tr><th>Case</th><th>Inputs</th><th>Expected</th><th>Observed</th><th>Status</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+    <iframe id="app" title="Waypoint application under test" src="../index.html"></iframe>
+  </main>
+  <script src="validation.js"></script>
+</body>
+</html>

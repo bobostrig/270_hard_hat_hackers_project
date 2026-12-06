@@ -309,3 +309,169 @@ No separate project test runner or live travel-price provider was exercised. The
 
 **Summary of response:** Compared the current app and recorded validation notes with the five building stages. No stage is fully complete as written; the manual trip cost and budget features are implemented, while provider feasibility, live data, and full end-to-end release checks remain incomplete.
 **Files changed:** prompt-logs/Texastornado3.md
+
+## 2026-12-06 11:08 (local time)
+**Prompt:**
+> Follow AGENTS.md and record this entire prompt verbatim in prompt-logs/Texastornado3.md. Pull the latest team changes before editing.
+>
+> Create a comprehensive, permanent, repeatable validation test suite for the Waypoint travel planning application.
+>
+> Review the validation plan in spec.md, all previous team prompt logs, and the current application.
+>
+> 1. Create a dependency-free browser-based validation test runner, or another appropriate repeatable test runner that can execute without paid services.
+> 2. Test the actual application logic rather than creating separate duplicate implementations of its calculations.
+> 3. Include at least 50 meaningful, individually identified validation cases.
+> 4. Test traveler input validation, missing inputs, invalid dates, trip duration, and daylight-saving-time boundaries.
+> 5. Test flight costs, shared fuel costs, hotel costs, activity costs, group totals, and average cost per traveler.
+> 6. Test automatic and manual hotel-night calculations.
+> 7. Test under-budget, exact-budget, over-budget, missing-budget, zero-budget, and incomplete-estimate states.
+> 8. Test negative, fractional, malformed, missing, and extreme numerical inputs.
+> 9. Test airport flexibility, airport selection, flight comparisons, and unavailable airport or route data.
+> 10. Test destination-specific attractions, international city normalization, interest filtering, unsupported destinations, and hotel price attribution.
+> 11. Test mobile responsiveness and JavaScript runtime errors using Playwright where available.
+> 12. Include independently calculated expected numerical results for representative calculation cases.
+> 13. Use deterministic fixtures or controlled sample data where possible so tests do not depend on changing external services.
+> 14. Create VALIDATION.md containing the test methodology, test inputs, expected outputs, actual observed outputs, pass/fail status, failures discovered, fixes made, and remaining limitations.
+> 15. Cross-reference each requirement in the specification's validation plan with its corresponding tests.
+> 16. If genuine application bugs are discovered, fix them carefully and rerun affected tests.
+> 17. Document exactly how another team member or professor can run the tests.
+> 18. Distinguish automated tests, manual tests, and tests that could not be executed.
+> 19. Do not weaken tests simply to make them pass.
+> 20. Do not fabricate test results or claim that external live pricing services have been validated.
+> Preserve teammate contributions and existing application functionality. Run the actual test suite and git diff --check. Record the results in my individual prompt log. Summarize files changed, number of tests executed, number passed, number failed, and remaining limitations. Leave changes uncommitted and unpushed for my review.
+
+**Summary of response:** Addressed this validation-suite request together with its repeated copy by creating a dependency-free browser runner with 90 individually identified cases against the real app and a detailed results report. The final browser run passed 90/90 with no captured JavaScript runtime errors; eight malformed-number inputs were also checked through Playwright keyboard interaction.
+**Files changed:** tests/validation.html; tests/validation.js; VALIDATION.md; spec.md; prompt-logs/Texastornado3.md
+
+## 2026-12-06 11:08 (local time)
+**Prompt:**
+> Follow AGENTS.md and record this entire prompt verbatim in prompt-logs/Texastornado3.md. Pull the latest team changes before editing.
+>
+> Create a comprehensive, permanent, repeatable validation test suite for the Waypoint travel planning application.
+>
+> Review the validation plan in spec.md, all previous team prompt logs, and the current application.
+>
+> 1. Create a dependency-free browser-based validation test runner, or another appropriate repeatable test runner that can execute without paid services.
+> 2. Test the actual application logic rather than creating separate duplicate implementations of its calculations.
+> 3. Include at least 50 meaningful, individually identified validation cases.
+> 4. Test traveler input validation, missing inputs, invalid dates, trip duration, and daylight-saving-time boundaries.
+> 5. Test flight costs, shared fuel costs, hotel costs, activity costs, group totals, and average cost per traveler.
+> 6. Test automatic and manual hotel-night calculations.
+> 7. Test under-budget, exact-budget, over-budget, missing-budget, zero-budget, and incomplete-estimate states.
+> 8. Test negative, fractional, malformed, missing, and extreme numerical inputs.
+> 9. Test airport flexibility, airport selection, flight comparisons, and unavailable airport or route data.
+> 10. Test destination-specific attractions, international city normalization, interest filtering, unsupported destinations, and hotel price attribution.
+> 11. Test mobile responsiveness and JavaScript runtime errors using Playwright where available.
+> 12. Include independently calculated expected numerical results for representative calculation cases.
+> 13. Use deterministic fixtures or controlled sample data where possible so tests do not depend on changing external services.
+> 14. Create VALIDATION.md containing the test methodology, test inputs, expected outputs, actual observed outputs, pass/fail status, failures discovered, fixes made, and remaining limitations.
+> 15. Cross-reference each requirement in the specification's validation plan with its corresponding tests.
+> 16. If genuine application bugs are discovered, fix them carefully and rerun affected tests.
+> 17. Document exactly how another team member or professor can run the tests.
+> 18. Distinguish automated tests, manual tests, and tests that could not be executed.
+> 19. Do not weaken tests simply to make them pass.
+> 20. Do not fabricate test results or claim that external live pricing services have been validated.
+> Preserve teammate contributions and existing application functionality. Run the actual test suite and git diff --check. Record the results in my individual prompt log. Summarize files changed, number of tests executed, number passed, number failed, and remaining limitations. Leave changes uncommitted and unpushed for my review.
+
+**Summary of response:** This repeated request was completed in the same validation effort; the suite tests app-rendered results rather than duplicating calculations, records per-case observations, and includes supplementary browser-only malformed-number checks. No application bug was found in the final suite, and no application code was changed.
+**Files changed:** tests/validation.html; tests/validation.js; VALIDATION.md; spec.md; prompt-logs/Texastornado3.md
+
+## 2026-12-06 11:08 (local time)
+**Prompt:**
+> Follow all instructions in AGENTS.md. Record this entire prompt verbatim in my individual prompt log at prompt-logs/Texastornado3.md.
+>
+> We are approaching the final project submission deadline and have very limited time. Complete all remaining essential project requirements as efficiently as possible. Work independently without asking unnecessary questions. Prioritize grading requirements over optional enhancements.
+>
+> Before editing, check Git status, pull the latest team changes, read spec.md, index.html, AGENTS.md, and all team prompt logs. Preserve all existing teammate contributions.
+>
+> **PHASE 1 — FINAL FUNCTIONALITY**
+>
+> - Audit the application against the final specification.
+> - Fix any critical bugs, broken calculations, JavaScript errors, or nonfunctional buttons.
+> - Verify airport flexibility, flight comparisons, hotel calculations, activity recommendations, fuel costs, group totals, and budget comparisons.
+> - Preserve the existing design and all working features.
+> - Ensure sample prices, unavailable information, estimates, and user-entered assumptions are clearly labeled.
+> - Do not attempt to implement complicated live APIs or paid services at this stage.
+> - Do not fabricate data.
+> **PHASE 2 — VALIDATION**
+>
+> - Create a permanent, repeatable validation test runner using the actual application.
+> - Prioritize the validation cases explicitly required by spec.md.
+> - Reuse the previous Playwright tests and expected results from team prompt logs where appropriate, but actually rerun them against the current application.
+> - Test representative calculations, invalid inputs, budget boundaries, airport changes, destination changes, hotel selection, mobile responsiveness, and JavaScript errors.
+> - Fix genuine failures and rerun affected tests.
+> - Create VALIDATION.md containing a concise table of test cases, inputs, expected results, actual results, and pass/fail status.
+> - Document failures discovered and how they were corrected.
+> - Include instructions for reproducing the tests.
+> - Clearly identify tests that could not be executed and remaining limitations.
+> - Never fabricate test results.
+> **PHASE 3 — README DOCUMENTATION**
+>
+> Create a professional README.md at the repository root that includes:
+>
+> - Application name: Waypoint.
+> - Project purpose and intended users.
+> - The real-world problem the application solves.
+> - Complete feature overview.
+> - Step-by-step instructions for using the application.
+> - Instructions for running the application locally.
+> - GitHub Pages deployment instructions and the actual deployed URL if verified.
+> - At least two actual screenshots of the working application, preferably one desktop screenshot and one mobile or completed-budget screenshot. Save these in the assets or screenshots directory.
+> - Explanation of the flight, fuel, hotel, activity, total-trip, and budget calculations.
+> - Instructions for running the validation tests.
+> - Data sources, external resources, and appropriate attribution.
+> - Known limitations, including sample rather than live pricing.
+> - Team member contribution report based on actual Git commit history and prompt logs.
+> Team members are Sawyer Schenewark, Ethan Thompson, and Max Whitmore. Accurately attribute contributions using repository evidence. Do not invent contributions.
+>
+> **PHASE 4 — FINAL SPECIFICATION**
+>
+> - Review spec.md against the completed application.
+> - Ensure the final specification accurately describes what the application does.
+> - Complete or update its validation plan.
+> - Clearly distinguish completed, partial, and unavailable functionality.
+> - Do not silently remove unmet requirements to make the project appear complete.
+> **PHASE 5 — PRESENTATION PREPARATION**
+>
+> Create PRESENTATION.md containing:
+>
+> - A concise introduction explaining the problem.
+> - The application's purpose and intended users.
+> - A step-by-step live demonstration using a working sample trip.
+> - Independently calculated expected numerical results for the demonstration.
+> - Highlights of the application's most impressive features.
+> - Explanation of how the application was validated.
+> - Examples of actual bugs discovered and corrected.
+> - Explanation of each team member's documented contributions.
+> - Likely professor questions and accurate answers.
+> - Final submission checklist.
+>
+> **PHASE 6 — FINAL QUALITY CHECK**
+>
+> - Verify that the application opens correctly.
+> - Verify that all screenshots and documentation links resolve.
+> - Verify desktop and mobile functionality.
+> - Check that no secrets or API keys are committed.
+> - Verify that individual prompt logs are preserved.
+> - Run git diff --check.
+> - Identify any remaining assignment requirements that must be completed manually.
+> - Record all actual changes, tests, failures, and limitations in my individual prompt log.
+> Prioritize completing the README, screenshots, validation evidence, contribution report, and final specification over adding optional functionality.
+>
+> If a task cannot be completed, document the limitation and continue with the remaining tasks rather than stopping.
+>
+> At the end, provide a concise summary of everything completed, files changed, actual test results, remaining issues, and exact final Git commands.
+>
+> Leave changes uncommitted for my review.
+
+**Summary of response:** Audited the current app and project evidence, created a repeatable 90-case browser suite and validation report, added README and presentation materials, captured real desktop/mobile app screenshots, and documented completed, partial, and unavailable requirements without changing application code. The expected GitHub Pages address returned 404; all local browser tests passed.
+**Files changed:** README.md; PRESENTATION.md; VALIDATION.md; spec.md; tests/validation.html; tests/validation.js; screenshots/waypoint-desktop.png; screenshots/waypoint-mobile.png; prompt-logs/Texastornado3.md
+
+**Final execution record (2026-12-06 local time):**
+- Pulled `origin/main` with `--ff-only`; it was already up to date at `ec3b616`. Initial worktree was clean.
+- Final browser-runner result: **90 tests executed, 90 passed, 0 failed**; case T77 captured **0 JavaScript runtime errors**.
+- Supplementary Playwright keyboard checks: **8 malformed numeric inputs passed**, each with `validity.badInput=true` and a matching inline validation error.
+- Responsive checks: no horizontal overflow at **320 CSS pixels** or **375 CSS pixels**. Actual desktop and mobile screenshots show the exact-budget **$1,736 USD** sample estimate.
+- Verified the activity catalog contains **25 destinations**, each with at least **5 activities** and descriptions, categories, and links. README, validation, presentation, and specification local links resolve. The secret-pattern scan found no matches.
+- Initial failures were test harness issues, not application defects: airport estimate expectations, persisted airport selection between cases, mobile width comparison, and default-interest-filtered attraction expectations. The fixture/oracles were corrected and the final full rerun passed; no app code was changed.
+- `git diff --check` passed. The expected GitHub Pages URL returned HTTP 404; live flight/hotel/route pricing, external-link availability, and deployment remain unverified. Changes remain uncommitted and unpushed.
