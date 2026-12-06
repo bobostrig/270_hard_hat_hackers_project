@@ -130,6 +130,60 @@
 
 **Sawyer log review - seven lines since the last contribution:** Commit 3856354 added exactly seven lines to Sawyer's prompt log after 5e7773b: one blank line, a date heading, the `**Prompt:**` label, the prompt text, a blank line, the summary line, and the files-changed line. The entry records Sawyer's concise stage-completion question and Ethan's response that no complete stage could be claimed yet. It does not alter `index.html`, `spec.md`, or Sawyer's application contribution.
 
+## 2026-12-06 10:42 (local time)
+**Prompt:**
+> Follow AGENTS.md and record this entire prompt verbatim in prompt-logs/Texastornado3.md. Pull the latest team changes before editing. Review the current specification and implementation.
+>
+> Implement destination-specific activity recommendations and improve hotel pricing attribution. Preserve all existing functionality and teammate contributions.
+>
+> 1. Fix the bug where San Francisco activities are displayed regardless of the selected destination.
+> 2. Create a structured activity catalog covering at least 20 major destinations, prioritizing cities already supported by the application.
+> 3. Include at least five real activities or attractions per supported destination.
+> 4. Categorize activities using the existing activity-interest selections, such as outdoor recreation, museums, food, entertainment, history, and sightseeing.
+> 5. Filter and prioritize activities according to the user's selected interests.
+> 6. Include a short description for each recommended activity.
+> 7. Add relevant official attraction links or clearly labeled external search links. Do not invent official URLs.
+> 8. Do not fabricate admission prices, operating hours, or live availability.
+> 9. For unsupported destinations, display an honest unavailable-data message and helpful destination-specific search links instead of unrelated recommendations.
+> 10. Ensure destination headings, activity recommendations, hotel recommendations, and destination banner content remain consistent when the destination changes.
+> 11. Fix hotel price attribution so manually edited nightly rates are labeled as user-entered assumptions rather than prices associated with a selected sample hotel.
+> 12. Preserve the existing ability to manually enter hotel and activity costs.
+> 13. Ensure recommendations remain readable and responsive on desktop and mobile.
+> 14. Run Playwright tests covering at least five supported destinations, unsupported destinations, different activity-interest selections, hotel selection, manual hotel-rate edits, and previous calculator functionality.
+> 15. Record actual test inputs, expected results, actual results, failures, fixes, and limitations in my prompt log.
+> 16. Update spec.md where necessary to accurately document the implemented functionality without removing unmet requirements.
+> Do not add paid API dependencies, fabricate live prices, or overwrite teammate work. Run git diff --check. Summarize all implemented changes and actual validation results. Leave changes uncommitted and unpushed for review.
+
+**Summary of response:** Replaced the San Francisco-only activity catalog with a 25-destination structured catalog, added interest filtering and descriptions, official or attraction links, unsupported-destination search guidance, destination banner/heading consistency, and manual-hotel-edit attribution fixes. Updated the specification and ran Playwright desktop/mobile and regression tests.
+**Files changed:** index.html; spec.md; prompt-logs/Texastornado3.md
+
+**Implementation results:**
+- Added `destinationCatalog` entries for 25 destinations, including Salt Lake City, San Francisco, Fort Lauderdale, Miami, Seattle, Chicago, Denver, Los Angeles, New York, Boston, Washington, Phoenix, Las Vegas, Portland, San Diego, Dallas, Houston, Atlanta, Orlando, Tampa, London, Paris, Tokyo, Toronto, and Sydney.
+- Every catalog entry has at least five real activities or attractions with descriptions, areas, interest categories, and official or attraction URLs. Admission prices and operating hours are not claimed.
+- Unsupported destinations now show an unavailable-data message and two destination-specific external search links.
+- Hotel sample selections remain identified as fictional samples. Editing the hotel nightly rate clears `selectedSampleHotel`, so the cost source and breakdown show “User-entered assumption.”
+- Destination live-input handling and submitted headings/banner text now remove US state and common country suffixes and stay consistent with hotel/activity rendering.
+
+**Playwright validation:** All primary passes below were executed in the current application at HEAD 7ce6c5a.
+
+| Inputs | Expected result | Actual result | Status |
+|---|---|---|---|
+| Catalog object | At least 20 destinations | 25 destination keys loaded | PASS |
+| San Francisco, Denver, Seattle, London, Tokyo, Miami, and Sydney | Each heading and activity list matches the destination | San Francisco, Denver, Seattle, London, Tokyo, Miami, and Sydney each showed local catalogs; no unrelated destination activities appeared | PASS |
+| Unsupported `Reykjavik, Iceland` and `Atlantis, Unknown` | Unavailable message plus destination-specific search links | Both showed “Destination activities unavailable” and two search links | PASS |
+| Museum and live-music interest selections | Filter/prioritize museum, music, and related attraction categories | San Francisco returned SFMOMA and Golden Gate Park for museum/related interests; categories and descriptions were displayed | PASS |
+| No interest selections | Fall back to all destination activities | London displayed all five catalog activities | PASS |
+| Select San Francisco $120.00 USD sample, then edit to $125.00 USD | Sample labeled fictional before edit; manual edit labeled user-entered | Selected source was “Fictional sample · San Francisco Sample Inn”; edited source was “User-entered assumption” | PASS |
+| Select London $180.00 USD sample, then edit to $175.00 USD | London names remain consistent and manual edit becomes a user assumption | London Sample Hotel showed $180.00 USD then $175.00 USD showed “User-entered assumption” | PASS |
+| 2 travelers, $125.00 USD/night, 2 rooms, 4 nights, $35.00 USD activity/traveler, 20 MPG, $5.00 USD/gallon | Total $1,736.00 USD and exact budget at $1,736.00 USD | App showed $1,736.00 USD total, $868.00 USD average, and 100.0% exact-budget state | PASS |
+| 375 CSS pixel and 320 CSS pixel mobile widths | No horizontal overflow; recommendations remain readable | 375 CSS pixel width measured 360 CSS pixels and 320 CSS pixel emulation measured 305 CSS pixels, each with document scroll width equal to client width | PASS |
+| Browser page and console | No JavaScript errors | No page or console JavaScript errors in final Playwright runs | PASS |
+| `git diff --check` | No whitespace errors | Passed |
+
+**Failures found and fixed:** The initial browser pass found that London, Tokyo, and Sydney suffixes prevented catalog matching, and a stale-run first pass referenced the old fixed catalog. City normalization was extended to strip US state and common country suffixes, destination banner rendering was updated, and the stale/reference issue was removed. The final rerun passed supported international destinations.
+
+**Limitations:** Attraction links are curated static links and were not HTTP-availability checked against live websites. Admissions, opening hours, schedules, and live availability are intentionally not displayed or claimed. Unsupported destinations use clearly labeled Google search links rather than fabricated attraction data. No paid API or live provider was added.
+
 ## 2026-12-04 13:48 (local time)
 **Prompt:**
 > Texastornado3
